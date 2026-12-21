@@ -7,124 +7,253 @@
 <title>Michal Luzon | Full-Stack Developer, Backend Focus</title>
 <meta name="description" content="Michal Luzon, Full-Stack Developer with a backend focus. Python, Java, FastAPI, Spring Boot, REST APIs, SQL. Software Engineering honors graduate (98+).">
 <meta property="og:title" content="Michal Luzon | Full-Stack Developer, Backend Focus">
-<meta property="og:description" content="REST APIs and services in Python and Java, with React and Angular clients. Software Engineering honors graduate.">
+<meta property="og:description" content="REST APIs and services in Python and Java, with React and Angular clients. Software Engineering honors graduate. Try to beat my Connect Four engine.">
 <meta property="og:url" content="https://uranustar.github.io/">
 <meta property="og:type" content="profile">
+<meta name="theme-color" content="#0a0e1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f141c);--side:light-dark(#f4f6f9,#151b25);--ink:light-dark(#18202f,#e7ebf2);
---mute:light-dark(#5b6474,#9ba4b5);--line:light-dark(#e2e6ed,#273041);--acc:light-dark(#2445a8,#93a8ff);--acc-ink:light-dark(#ffffff,#0f141c)}
+:root{color-scheme:dark;
+--bg:#0a0e1a;--ink:#eef1f8;--mute:#9aa3b8;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);
+--a1:#8ea2ff;--a2:#5eead4;--amber:#fbbf24;--grad:linear-gradient(100deg,#a9b8ff 0%,#7c9cff 35%,#5eead4 100%)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans","IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans","IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 html[lang=he] body{font-family:"IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,sans-serif}
-a{color:var(--acc);text-decoration:none}
-a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.display{font-family:"Space Grotesk","IBM Plex Sans Hebrew",system-ui,sans-serif}
+html[lang=he] .display{font-family:"IBM Plex Sans Hebrew",system-ui,sans-serif}
+a{color:var(--a1);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--a2);outline-offset:2px;border-radius:6px}
 [dir=ltr]{unicode-bidi:isolate}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
 
-.page{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:100vh}
-aside{background:var(--side);border-inline-end:1px solid var(--line)}
-.side{position:sticky;top:0;padding:56px 36px 40px;display:flex;flex-direction:column;gap:28px;max-height:100vh;overflow:auto}
-.lang{align-self:flex-start;font:inherit;font-size:14px;font-weight:500;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-h1{font-size:34px;line-height:1.15}
-.title{margin:8px 0 0;font-size:17px;font-weight:500;color:var(--acc)}
-.avail{margin:10px 0 0;font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
-.avail i{width:7px;height:7px;border-radius:50%;background:#1f9d6a;flex:none}
-.actions{display:flex;flex-direction:column;gap:8px}
-.btn{display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:8px;font-weight:500;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.btn:hover{text-decoration:none;border-color:var(--mute)}
-.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.contact{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
-.contact li{display:grid;gap:0}
-.contact small{color:var(--mute);font-size:13px}
-.contact a{color:var(--ink);overflow-wrap:anywhere;justify-self:start;width:fit-content;max-width:100%}
-.toc{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:20px}
-.toc a{color:var(--mute);font-size:15px;padding:3px 0}
-.toc a:hover{color:var(--ink);text-decoration:none}
+/* background */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bgfx::before{content:"";position:absolute;inset:0;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+ background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.55}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 18s ease-in-out infinite alternate}
+.blob.b1{width:520px;height:520px;background:#4f5fff;top:-160px;inset-inline-start:-120px}
+.blob.b2{width:460px;height:460px;background:#14b8a6;top:120px;inset-inline-end:-160px;animation-delay:-6s;opacity:.3}
+@keyframes float{to{transform:translate(60px,40px) scale(1.1)}}
 
-main{padding:56px clamp(20px,5vw,72px) 64px;max-width:860px}
-section{padding:0 0 44px}
-section+section{border-top:1px solid var(--line);padding-top:40px}
-h2{font-size:22px;margin-bottom:20px}
-.summary{font-size:18px;line-height:1.7;margin:0;max-width:64ch}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;color:var(--mute)}
-.facts b{color:var(--ink);font-weight:600}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,14,26,.62);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+.logo{font-weight:700;font-size:18px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo b{width:32px;height:32px;border-radius:9px;background:var(--grad);color:#0a0e1a;display:grid;place-items:center;font-size:14px}
+.links{display:flex;gap:4px;margin-inline-start:auto}
+.links a{color:var(--mute);font-size:14.5px;padding:6px 10px;border-radius:8px;transition:.2s}
+.links a:hover{color:var(--ink);background:var(--card2)}
+.lang{font:inherit;font-size:14px;font-weight:500;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.lang:hover{background:var(--card2)}
 
-.entry{padding:0 0 28px}
-.entry:last-child{padding-bottom:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:72px 0 64px}
+.badge{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--ink);padding:6px 14px 6px 12px;border-radius:999px;border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
+.badge i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(46px,7.2vw,84px);line-height:1;font-weight:700;margin-top:22px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(19px,2.2vw,24px);font-weight:600;margin:18px 0 0;color:var(--ink)}
+.tag{font-size:17.5px;color:var(--mute);margin:12px 0 0;max-width:50ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{background:var(--card2);transform:translateY(-2px)}
+.btn.main{background:var(--grad);color:#0a0e1a;border:0;box-shadow:0 10px 30px -10px rgba(124,156,255,.7)}
+.btn.main:hover{box-shadow:0 14px 36px -8px rgba(94,234,212,.6)}
+.social{display:flex;gap:18px;margin-top:26px;font-size:14.5px;flex-wrap:wrap}
+.social a{color:var(--mute)}
+.social a:hover{color:var(--ink)}
+
+/* game card */
+.gcard{position:relative;border-radius:22px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.gcard::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,#7c9cff 80%,#5eead4 90%,transparent);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.glabel{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--a2)}
+.gtitle{font-size:21px;font-weight:700;margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.pill{font:inherit;font-size:12.5px;font-weight:500;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pill:hover:not(:disabled){border-color:var(--a1)}
+.pill.on{background:var(--a1);border-color:var(--a1);color:#0a0e1a}
+.pill:disabled{opacity:.4;cursor:not-allowed}
+.c4{direction:ltr;margin-top:6px}
+.c4-ghosts,.c4-board,.c4-scores{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.c4-ghosts{height:22px;padding:0 9px;align-items:center}
+.c4-ghosts i{width:58%;aspect-ratio:1;margin:auto;border-radius:50%;background:var(--a1);opacity:0;transition:opacity .15s}
+.c4-ghosts i.on{opacity:.45}
+.c4-board{padding:9px;border-radius:14px;background:linear-gradient(160deg,#2b3a8f,#1c2560);border:1px solid rgba(142,162,255,.25);cursor:pointer;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
+.c4-board.lock{cursor:default}
+.c4-cell{aspect-ratio:1;border-radius:50%;background:#0b1024;box-shadow:inset 0 3px 7px rgba(0,0,0,.65);position:relative}
+.c4-disc{position:absolute;inset:0;border-radius:50%}
+.p1{background:radial-gradient(circle at 35% 30%,#d6deff,#8ea2ff 45%,#4f63d9)}
+.p2{background:radial-gradient(circle at 35% 30%,#fff1b8,#fbbf24 45%,#c48a06)}
+.c4-disc.drop{animation:c4drop calc(.16s + var(--r)*.05s) cubic-bezier(.5,0,.75,1.2)}
+@keyframes c4drop{from{transform:translateY(calc(var(--r) * -114%))}}
+.c4-disc.win{box-shadow:0 0 0 3px #fff,0 0 20px 4px rgba(255,255,255,.7);animation:pulse .7s infinite alternate}
+@keyframes pulse{to{transform:scale(.86)}}
+.c4-scores{padding:6px 9px 0;font-size:11px;line-height:1.4;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums;min-height:22px}
+.c4-scores .best{color:var(--a2);font-weight:600}
+.c4-status{margin:12px 0 0;font-weight:600;min-height:1.65em}
+.c4-meta{margin:0;font-size:12.5px;color:var(--mute);min-height:1.5em}
+.gfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.c4-tally{display:flex;gap:14px;margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--mute)}
+.c4-tally b{color:var(--ink)}
+.c4-new{font:inherit;font-size:13.5px;font-weight:600;min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+.c4-new:hover{border-color:var(--a1)}
+.legend{display:flex;gap:12px;font-size:12.5px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%}
+.c4-how{margin-top:12px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.c4-how summary{cursor:pointer;color:var(--ink);font-weight:500}
+.c4-how p{margin:8px 0 0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:96px}
+.stat{padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:700}
+.stat b.sm{font-size:clamp(22px,2.6vw,28px);padding:6px 0 4px}
+.stat span{color:var(--mute);font-size:15px}
+
+/* sections */
+section.s{padding:0 0 96px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--a2);margin:0 0 8px}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-bottom:32px}
+.about{font-size:clamp(18px,1.8vw,21px);line-height:1.7;max-width:70ch;margin:0;color:#d5dbea}
+
+.tl{position:relative;display:grid;gap:20px;padding-inline-start:28px}
+.tl::before{content:"";position:absolute;inset-inline-start:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--a1),var(--a2),transparent);border-radius:2px}
+.card{position:relative;padding:24px 26px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:border-color .25s,transform .25s,background .25s}
+.card:hover{border-color:rgba(142,162,255,.35);background:var(--card2)}
+.tl .card::before{content:"";position:absolute;inset-inline-start:-28px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--a1)}
 .eh{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
-.entry h3{font-size:18px}
-.when{font-size:14px;color:var(--mute);white-space:nowrap}
-.org{margin:2px 0 0;font-weight:500;color:var(--acc)}
-.stackline{margin:4px 0 0;font-size:14px;color:var(--mute)}
-.entry p.d{margin:8px 0 0}
-.entry ul{margin:10px 0 0;padding-inline-start:20px}
-.entry li{margin:0 0 5px;padding-inline-start:2px}
-.links{margin:10px 0 0;font-size:15px;font-weight:500}
+.card h3{font-size:19px;font-weight:600}
+.when{font-size:13.5px;color:var(--mute);white-space:nowrap;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.org{margin:4px 0 0;font-weight:600;color:var(--a1)}
+.card p.d{margin:10px 0 0;color:#cfd5e4}
+.card ul{margin:12px 0 0;padding-inline-start:20px;color:#cfd5e4}
+.card li{margin:0 0 6px}
+.card li::marker{color:var(--a2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(142,162,255,.1);border:1px solid rgba(142,162,255,.22);color:#c9d3ff;direction:ltr}
+.plinks{margin:14px 0 0;font-size:15px;font-weight:600;display:flex;gap:16px}
+.plinks a:hover{color:var(--a2)}
 
-.skills{display:grid;gap:0;margin:0}
-.skills div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
-.skills div:first-child{border-top:1px solid var(--line)}
-.skills dt{font-weight:600;font-size:15px}
-.skills dd{margin:0;font-size:15px}
-html[lang=he] .skills dd{direction:ltr;text-align:right}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid3 .card:hover{transform:translateY(-4px)}
+.grid3 .card{display:flex;flex-direction:column}
+.grid3 .card .plinks{margin-top:auto;padding-top:14px}
+.team{font-size:13px;color:var(--mute);margin-top:4px}
 
-footer{margin-top:16px;font-size:13px;color:var(--mute)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.skills h3{font-size:16px;color:var(--mute);font-weight:600}
 
-@media(max-width:920px){
- .page{grid-template-columns:minmax(0,1fr)}
- aside{border-inline-end:0;border-bottom:1px solid var(--line)}
- .side{position:static;max-height:none;padding:32px 20px 28px;gap:22px}
- .actions{flex-direction:row;flex-wrap:wrap}.actions .btn{flex:1 1 140px}
- .contact{grid-template-columns:repeat(2,minmax(0,1fr))}
- .toc{display:none}
- main{padding:36px 20px 48px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+
+.contact{text-align:center;padding:56px 24px;border-radius:26px;border:1px solid var(--line);
+ background:radial-gradient(ellipse at top,rgba(124,156,255,.18),transparent 60%),var(--card);margin-bottom:56px}
+.contact h2{margin-bottom:12px}
+.contact p{color:var(--mute);margin:0 auto;max-width:52ch}
+.contact .cta{justify-content:center}
+footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 0 40px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:40px;padding:44px 0 56px}
+ .gcard{max-width:520px;width:100%}
+ .grid3{grid-template-columns:minmax(0,1fr)}
+ .links{display:none}.lang{margin-inline-start:auto}
 }
-@media(max-width:520px){.contact{grid-template-columns:minmax(0,1fr)}.skills div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:640px){
+ .wrap,.nav .in{padding-inline:18px}
+ .stats{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:72px}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ section.s{padding-bottom:72px}
+ .card{padding:20px}
+ .cta .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.blob,.gcard::before,.badge i,.c4-disc.drop,.c4-disc.win{animation:none}
+ .rv{opacity:1;transform:none;transition:none}
+}
 @media print{
- :root{color-scheme:light}
- .page{grid-template-columns:minmax(0,1fr)}aside{background:none;border:0}.side{position:static;padding:0 0 16px}
- .lang,.actions,.toc{display:none}main{padding:0;max-width:none}a{color:inherit}
+ :root{color-scheme:light;--ink:#111;--mute:#555;--line:#ddd;--card:#fff;--card2:#fff}
+ body{background:#fff}
+ .bgfx,.nav,.gcard,.cta,.contact .cta,#play{display:none}
+ .hero{grid-template-columns:1fr;padding:0 0 16px}.grad{color:#111;background:none}
+ .rv{opacity:1;transform:none}section.s{padding-bottom:20px}.card{break-inside:avoid}
+ .about,.card p.d,.card ul{color:#222}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="page">
-<aside>
- <div class="side">
-  <button type="button" class="lang" id="lang" aria-label="Switch language">עברית</button>
-  <div>
-   <h1 data-he="מיכל לוזון">Michal Luzon</h1>
-   <p class="title" data-he="מפתחת Full-Stack עם דגש על Backend">Full-Stack Developer, Backend Focus</p>
-   <p class="avail" data-he="&lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;זמינה לעבודה"><i aria-hidden="true"></i>Available for work</p>
-  </div>
-  <div class="actions">
-   <a class="btn main" href="Michal_Luzon_CV_2026.pdf" target="_blank" rel="noopener" data-he="הורדת קורות חיים (PDF)">Download CV (PDF)</a>
-   <a class="btn" href="mailto:Michalweb216@gmail.com" data-he="שליחת אימייל">Send an email</a>
-  </div>
-  <ul class="contact">
-   <li><small data-he="אימייל">Email</small><a href="mailto:Michalweb216@gmail.com" dir="ltr">Michalweb216@gmail.com</a></li>
-   <li><small data-he="טלפון">Phone</small><a href="tel:+972533105019" dir="ltr">053-310-5019</a></li>
-   <li><small>LinkedIn</small><a href="https://www.linkedin.com/in/michal-luzon" target="_blank" rel="noopener" dir="ltr">linkedin.com/in/michal-luzon</a></li>
-   <li><small>GitHub</small><a href="https://github.com/Uranustar" target="_blank" rel="noopener" dir="ltr">github.com/Uranustar</a></li>
-  </ul>
-  <nav class="toc" aria-label="Sections">
-   <a href="#about" data-he="תקציר">Summary</a>
-   <a href="#experience" data-he="ניסיון תעסוקתי">Experience</a>
+<div class="bgfx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+
+<header class="nav">
+ <div class="in">
+  <a class="logo display" href="#top"><b>ML</b><span data-he="מיכל לוזון">Michal Luzon</span></a>
+  <nav class="links" aria-label="Sections">
+   <a href="#about" data-he="עליי">About</a>
+   <a href="#experience" data-he="ניסיון">Experience</a>
    <a href="#projects" data-he="פרויקטים">Projects</a>
-   <a href="#skills" data-he="כישורים טכניים">Technical skills</a>
-   <a href="#education" data-he="השכלה">Education</a>
+   <a href="#skills" data-he="כישורים">Skills</a>
+   <a href="#contact" data-he="יצירת קשר">Contact</a>
   </nav>
+  <button type="button" class="lang" id="lang" aria-label="Switch language">עברית</button>
  </div>
-</aside>
-<main id="main"></main>
+</header>
+
+<div class="wrap" id="top">
+ <div class="hero">
+  <div>
+   <span class="badge" data-he="&lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;זמינה לעבודה"><i aria-hidden="true"></i>Available for work</span>
+   <h1 class="display"><span class="grad" data-he="מיכל לוזון">Michal Luzon</span></h1>
+   <p class="role" data-he="מפתחת Full-Stack עם דגש על Backend">Full-Stack Developer, Backend Focus</p>
+   <p class="tag" data-he="אני בונה שירותי Backend ו-REST APIs ב-Python וב-Java, ואת צד הלקוח ב-React וב-Angular. בוגרת הנדסת תוכנה בהצטיינות.">I build backend services and REST APIs in Python and Java, with React and Angular clients. Software Engineering honors graduate.</p>
+   <div class="cta">
+    <a class="btn main" href="Michal_Luzon_CV_2026.pdf" target="_blank" rel="noopener" data-he="הורדת קורות חיים (PDF)">Download CV (PDF)</a>
+    <a class="btn" href="mailto:Michalweb216@gmail.com" data-he="שליחת אימייל">Send an email</a>
+   </div>
+   <div class="social">
+    <a href="https://www.linkedin.com/in/michal-luzon" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/Uranustar" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="tel:+972533105019" dir="ltr">053-310-5019</a>
+   </div>
+  </div>
+
+  <div class="gcard" id="play">
+   <div class="ghead">
+    <div><div class="glabel" data-k="label"></div><div class="gtitle display" data-k="title"></div></div>
+   </div>
+   <div class="pills"></div>
+   <div class="c4">
+    <div class="c4-ghosts"></div>
+    <div class="c4-board"></div>
+    <div class="c4-scores"></div>
+   </div>
+   <p class="c4-status" aria-live="polite"></p>
+   <p class="c4-meta"></p>
+   <div class="gfoot">
+    <ul class="c4-tally"><li><b class="tw"></b> <span data-k="w"></span></li><li><b class="tl2"></b> <span data-k="l"></span></li><li><b class="td"></b> <span data-k="d"></span></li></ul>
+    <span class="legend"><span><i class="p1"></i><span data-k="you"></span></span><span><i class="p2"></i><span data-k="engine"></span></span></span>
+    <button type="button" class="c4-new" data-k="newGame"></button>
+   </div>
+   <details class="c4-how"><summary data-k="howT"></summary><p data-k="how"></p></details>
+  </div>
+ </div>
 </div>
+
+<main class="wrap" id="main"></main>
 
 <script>
 {
@@ -132,6 +261,8 @@ const GH='https://github.com/Uranustar';
 const D={
 en:{
  h:{about:'Summary',exp:'Experience',proj:'Key projects',skills:'Technical skills',edu:'Education',vol:'Volunteering',lang:'Languages',code:'Code on GitHub',live:'Live site'},
+ k:{about:'About',exp:'Career',proj:'Work',skills:'Toolbox',edu:'Background',contact:'Contact'},
+ contactH:"Let's build something",contactP:'Open to full-stack and backend roles. The fastest way to reach me is email or phone.',
  summary:'Software Engineering honors graduate (Kama-Tech & MAHAT, 98+ on all exams) and full-stack developer with a backend focus. I design and build REST APIs and services in Python and Java, backed by SQL databases, with React and Angular clients. At my recent internship at Smartech I built a FastAPI service from scratch, covered it with automated tests and CI, and worked with client and server teams in parallel. I measure before deciding and communicate clearly in a team.',
  facts:[['98+','on all MAHAT exams'],['29','automated tests written at Smartech'],['Python, Java, C#','server-side languages']],
  exp:[
@@ -167,6 +298,8 @@ en:{
 },
 he:{
  h:{about:'תקציר',exp:'ניסיון תעסוקתי',proj:'פרויקטים נבחרים',skills:'כישורים טכניים',edu:'השכלה',vol:'התנדבות',lang:'שפות',code:'הקוד בגיטהאב',live:'לאתר החי'},
+ k:{about:'עליי',exp:'קריירה',proj:'עבודות',skills:'ארגז כלים',edu:'רקע',contact:'יצירת קשר'},
+ contactH:'בואו נבנה משהו יחד',contactP:'פתוחה לתפקידי Full-Stack ו-Backend. הדרך המהירה ביותר להשיג אותי היא במייל או בטלפון.',
  summary:'הנדסאית תוכנה בוגרת בהצטיינות (קמא-טק ומה"ט, 98+ בכל המבחנים), מפתחת Full-Stack עם דגש על Backend. אני מתכננת ובונה ממשקי REST ושירותים ב-Python וב-Java, מעל מסדי נתונים SQL, עם צד לקוח ב-React וב-Angular. בהתמחות האחרונה שלי ב-Smartech בניתי מאפס שירות FastAPI, כיסיתי אותו בבדיקות אוטומטיות ו-CI, ועבדתי במקביל עם צוותי הלקוח והשרת. אני מודדת לפני שאני מחליטה, ומתקשרת בבהירות בעבודת צוות.',
  facts:[['98+','בכל מבחני מה"ט'],['29','בדיקות אוטומטיות שכתבתי ב-Smartech'],['Python, Java, C#‎','שפות צד שרת']],
  exp:[
@@ -200,25 +333,138 @@ he:{
  langs:'עברית, שפת אם. אנגלית, רמה טובה.',
  title:'מיכל לוזון | מפתחת Full-Stack עם דגש על Backend',btn:'English',btnL:'en'
 }};
+
+/* ---------- Connect Four engine (negamax + alpha-beta) ---------- */
+const Game=(()=>{
+const T={
+ en:{label:'Live demo',title:'Beat my bot',levels:['Junior','Mid','Senior','Architect'],locked:'locked',
+  yourTurn:'Your move. Click a column.',thinking:'Engine is thinking…',
+  unlocked:n=>`You won! "${n}" is unlocked.`,won:'You won!',beatMax:'You beat the deepest level. Impressive.',
+  lost:'The engine won. Another round?',draw:'Draw.',
+  seesWin:'The engine sees a forced win. Your move.',seesLoss:'The engine is in trouble. Your move.',
+  w:'wins',l:'losses',d:'draws',nodes:(n,ms)=>`Evaluated ${n} positions in ${ms} ms`,
+  newGame:'New game',you:'You',engine:'Engine',howT:'How the engine decides',
+  how:'A Connect Four engine I wrote in plain JavaScript. Before each move it searches the tree of possible continuations (negamax with alpha-beta pruning), down to a depth set by the level, assuming both sides play their best. Each leaf is scored by open lines and control of the center column. The numbers under the board are its score per column; ∞ means a forced win. Every win unlocks a deeper search.'},
+ he:{label:'דמו חי',title:'נסו לנצח את הבוט שלי',levels:['ג׳וניור','מידל','סניור','ארכיטקט'],locked:'נעול',
+  yourTurn:'תורכם. לחצו על עמודה.',thinking:'המנוע חושב…',
+  unlocked:n=>`ניצחתם! רמת "${n}" נפתחה.`,won:'ניצחתם!',beatMax:'ניצחתם את הרמה העמוקה ביותר. מרשים.',
+  lost:'המנוע ניצח. עוד סיבוב?',draw:'תיקו.',
+  seesWin:'המנוע רואה ניצחון בכפייה. תורכם.',seesLoss:'המנוע בצרה. תורכם.',
+  w:'ניצחונות',l:'הפסדים',d:'תיקו',nodes:(n,ms)=>`המנוע בדק ${n} מצבים ב-${ms} מ״ש`,
+  newGame:'משחק חדש',you:'אתם',engine:'המנוע',howT:'איך המנוע מחליט',
+  how:'מנוע "ארבע בשורה" שכתבתי ב-JavaScript נקי. לפני כל מהלך הוא סורק את עץ ההמשכים האפשריים (negamax עם גיזום אלפא־בטא) עד עומק שנקבע לפי הרמה, בהנחה ששני הצדדים משחקים במיטבם. כל מצב בקצה העץ מקבל ציון לפי רצפים פתוחים ושליטה בעמודה האמצעית. המספרים מתחת ללוח הם הציון של כל עמודה; ∞ פירושו ניצחון בכפייה. כל ניצחון פותח חיפוש עמוק יותר.'}};
+const R=6,C=7,H=1,B=2,ORDER=[3,2,4,1,5,0,6],DEPTH=[1,3,5,7],RAND=[.35,.08,0,0];
+const WIN=[];
+for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){
+ const er=r+dr*3,ec=c+dc*3;if(er<0||er>=R||ec<0||ec>=C)continue;WIN.push([0,1,2,3].map(k=>(r+dr*k)*C+c+dc*k));}
+const dropIdx=(b,c)=>{for(let r=R-1;r>=0;r--)if(!b[r*C+c])return r*C+c;return -1};
+const winLine=(b,i)=>{const p=b[i],r=Math.floor(i/C),c=i%C;
+ for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){const cs=[i];
+  for(const s of[1,-1]){let rr=r+dr*s,cc=c+dc*s;while(rr>=0&&rr<R&&cc>=0&&cc<C&&b[rr*C+cc]===p){cs.push(rr*C+cc);rr+=dr*s;cc+=dc*s}}
+  if(cs.length>=4)return cs}return null};
+const evaluate=(b,p)=>{const o=3-p;let s=0;
+ for(let r=0;r<R;r++){const v=b[r*C+3];if(v===p)s+=3;else if(v===o)s-=3}
+ for(const w of WIN){let pc=0,oc=0;for(const i of w){if(b[i]===p)pc++;else if(b[i]===o)oc++}
+  if(pc&&oc)continue;const e=4-pc-oc;
+  if(pc===3&&e===1)s+=5;else if(pc===2&&e===2)s+=2;else if(oc===3&&e===1)s-=4;else if(oc===2&&e===2)s-=2}
+ return s};
+let nodes=0;
+const negamax=(b,depth,a,be,p)=>{nodes++;
+ if(depth===0){for(let c=0;c<C;c++)if(!b[c])return evaluate(b,p);return 0}
+ let best=-Infinity,any=false;
+ for(const c of ORDER){const i=dropIdx(b,c);if(i<0)continue;any=true;b[i]=p;
+  const v=winLine(b,i)?1000+depth:-negamax(b,depth-1,-be,-a,3-p);b[i]=0;
+  if(v>best)best=v;if(best>a)a=best;if(a>=be)break}
+ return any?best:0};
+
+let L='en',board,turn,over,busy,starter=H,status=['yourTurn'],meta=null,scores=Array(C).fill(null);
+let st={u:0,w:0,l:0,d:0};try{const s=JSON.parse(localStorage.getItem('c4demo'));if(s&&'u'in s)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('c4demo',JSON.stringify(st))}catch(e){}};
+let level=Math.min(st.u,3);
+
+const el=document.getElementById('play'),q=s=>el.querySelector(s);
+q('.c4-ghosts').innerHTML='<i></i>'.repeat(C);
+q('.c4-board').innerHTML='<div class="c4-cell"></div>'.repeat(R*C);
+q('.c4-scores').innerHTML='<span></span>'.repeat(C);
+const bEl=q('.c4-board'),cells=[...bEl.children],ghosts=[...q('.c4-ghosts').children],scEls=[...q('.c4-scores').children];
+cells.forEach((c,i)=>c.dataset.c=i%C);
+
+const tx=(k,...a)=>{const v=T[L][k];return typeof v==='function'?v(...a):v};
+const render=()=>{
+ el.querySelectorAll('[data-k]').forEach(n=>n.textContent=tx(n.dataset.k));
+ const pl=q('.pills');pl.innerHTML='';
+ T[L].levels.forEach((n,i)=>{const b=document.createElement('button');b.type='button';
+  b.className='pill'+(i===level?' on':'');b.disabled=i>st.u;b.textContent=(i>st.u?'🔒 ':'')+n;
+  if(i>st.u)b.setAttribute('aria-label',n+', '+T[L].locked);
+  b.onclick=()=>{level=i;newGame()};pl.appendChild(b)});
+ q('.c4-status').textContent=status[0]==='unlocked'?tx('unlocked',T[L].levels[st.u]):tx(...status);
+ q('.c4-meta').textContent=meta?tx('nodes',meta[0].toLocaleString(L==='he'?'he-IL':'en-US'),meta[1]):'';
+ q('.tw').textContent=st.w;q('.tl2').textContent=st.l;q('.td').textContent=st.d;
+ const v=scores.filter(s=>s!==null),mx=Math.max(...v);
+ scEls.forEach((e,c)=>{const s=scores[c];e.className=s!==null&&s===mx?'best':'';
+  e.textContent=s===null?'':s>500?'+∞':s<-500?'−∞':(s>0?'+':'')+s});
+};
+const setStatus=(...s)=>{status=s;render()};
+const ghost=c=>ghosts.forEach((g,i)=>g.classList.toggle('on',i===c&&!over&&!busy&&turn===H));
+bEl.addEventListener('mousemove',e=>{const c=e.target.closest('.c4-cell');ghost(c?+c.dataset.c:-1)});
+bEl.addEventListener('mouseleave',()=>ghost(-1));
+bEl.addEventListener('click',e=>{const c=e.target.closest('.c4-cell');if(c)human(+c.dataset.c)});
+
+const place=(i,p)=>{board[i]=p;const d=document.createElement('div');
+ d.className='c4-disc drop p'+p;d.style.setProperty('--r',Math.floor(i/C)+1);cells[i].appendChild(d)};
+const human=c=>{if(over||busy||turn!==H)return;const i=dropIdx(board,c);if(i<0)return;
+ place(i,H);ghost(-1);if(!end(i,H)){turn=B;bot()}};
+const bot=()=>{busy=true;bEl.classList.add('lock');setStatus('thinking');
+ setTimeout(()=>{nodes=0;const t0=performance.now(),b=board.slice(),sc=Array(C).fill(null);let best=-Infinity,cols=[];
+  for(const c of ORDER){const i=dropIdx(b,c);if(i<0)continue;b[i]=B;
+   const v=winLine(b,i)?1000+DEPTH[level]:-negamax(b,DEPTH[level]-1,-Infinity,Infinity,H);b[i]=0;
+   sc[c]=v;if(v>best){best=v;cols=[c]}else if(v===best)cols.push(c)}
+  let col=cols[Math.floor(Math.random()*cols.length)];
+  if(Math.random()<RAND[level]){const ok=sc.map((s,i)=>s===null?-1:i).filter(i=>i>=0);col=ok[Math.floor(Math.random()*ok.length)]}
+  scores=sc;meta=[nodes,Math.max(1,Math.round(performance.now()-t0))];
+  const i=dropIdx(board,col);place(i,B);busy=false;bEl.classList.remove('lock');
+  if(end(i,B))return;turn=H;setStatus(best>500?'seesWin':best<-500?'seesLoss':'yourTurn')},380)};
+const end=(i,p)=>{const line=winLine(board,i),full=board.every(v=>v);if(!line&&!full)return false;
+ over=true;bEl.classList.add('lock');
+ if(line){setTimeout(()=>line.forEach(k=>cells[k].firstChild.classList.add('win')),300);
+  if(p===H){st.w++;
+   if(level===st.u&&level<3){st.u++;status=['unlocked']}
+   else status=[level===3?'beatMax':'won']}
+  else{st.l++;status=['lost']}}
+ else{st.d++;status=['draw']}
+ save();render();return true};
+const newGame=()=>{board=Array(R*C).fill(0);over=busy=false;scores=Array(C).fill(null);meta=null;
+ cells.forEach(c=>c.innerHTML='');bEl.classList.remove('lock');turn=starter;starter=3-starter;
+ if(turn===B)bot();else setStatus('yourTurn')};
+q('.c4-new').onclick=newGame;
+return{setLang:l=>{L=l;if(!board)newGame();render()}};
+})();
+
+/* ---------- page ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const entry=(e,h)=>`<div class="entry"><div class="eh"><h3>${esc(e.t)}</h3>${e.w?`<span class="when">${esc(e.w)}</span>`:''}</div>${e.o?`<p class="org">${esc(e.o)}</p>`:''}${e.s?`<p class="stackline" dir="auto">${esc(e.s)}</p>`:''}${e.d?`<p class="d">${esc(e.d)}</p>`:''}${e.l?`<ul>${e.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${e.links?`<p class="links">${e.links.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(h[k])} ↗</a>`).join(' ')}</p>`:''}</div>`;
+const chips=s=>`<div class="chips" dir="ltr">${s.split(/,\s*/).map(x=>`<span class="chip">${esc(x.replace(/\u200e/g,''))}</span>`).join('')}</div>`;
+const entry=(e,h,o={})=>`<article class="card rv"><div class="eh"><h3>${esc(e.t)}</h3>${e.w&&!o.team?`<span class="when">${esc(e.w)}</span>`:''}</div>${e.o?`<p class="org">${esc(e.o)}</p>`:''}${o.team&&e.w?`<p class="team">${esc(e.w)}</p>`:''}${e.s?(o.chips&&e.s.split(/,\s*/).every(x=>x.length<=24)?chips(e.s):`<p class="team" dir="auto">${esc(e.s)}</p>`):''}${e.d?`<p class="d">${esc(e.d)}</p>`:''}${e.l?`<ul>${e.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${e.links?`<p class="plinks">${e.links.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(h[k])} ↗</a>`).join('')}</p>`:''}</article>`;
+const head=(k,h)=>`<p class="kicker">${esc(k)}</p><h2 class="display">${esc(h)}</h2>`;
 const statics=[...document.querySelectorAll('[data-he]')];
 statics.forEach(el=>{el.dataset.en=el.innerHTML});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
 let lang='en';
-const setLang=l=>{lang=l;const d=D[l],h=d.h;
+const setLang=l=>{lang=l;const d=D[l],h=d.h,k=d.k;
  document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr';document.title=d.title;
  statics.forEach(el=>{el.innerHTML=el.dataset[l]});
  const b=document.getElementById('lang');b.textContent=d.btn;b.lang=d.btnL;
  document.getElementById('main').innerHTML=`
-<section id="about"><h2>${h.about}</h2><p class="summary">${esc(d.summary)}</p>
- <ul class="facts">${d.facts.map(([n,t])=>`<li><b dir="auto">${esc(n)}</b> ${esc(t)}</li>`).join('')}</ul></section>
-<section id="experience"><h2>${h.exp}</h2>${d.exp.map(e=>entry(e,h)).join('')}</section>
-<section id="projects"><h2>${h.proj}</h2>${d.proj.map(e=>entry(e,h)).join('')}</section>
-<section id="skills"><h2>${h.skills}</h2><dl class="skills">${d.skills.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>
-<section id="education"><h2>${h.edu}</h2>${d.edu.map(e=>entry(e,h)).join('')}</section>
-<section><h2>${h.vol}</h2>${entry(d.vol,h)}</section>
-<section><h2>${h.lang}</h2><p style="margin:0">${esc(d.langs)}</p>
- <footer>© ${new Date().getFullYear()} ${l==='he'?'מיכל לוזון':'Michal Luzon'}</footer></section>`;
+<div class="stats">${d.facts.map(([n,t])=>`<div class="stat rv"><b class="grad display${n.length>4?' sm':''}" dir="ltr">${esc(n.replace(/\u200e/g,''))}</b><span>${esc(t)}</span></div>`).join('')}</div>
+<section class="s" id="about">${head(k.about,h.about)}<p class="about rv">${esc(d.summary)}</p></section>
+<section class="s" id="experience">${head(k.exp,h.exp)}<div class="tl">${d.exp.map(e=>entry(e,h)).join('')}</div></section>
+<section class="s" id="projects">${head(k.proj,h.proj)}<div class="grid3">${d.proj.map(e=>entry(e,h,{team:1,chips:1})).join('')}</div></section>
+<section class="s" id="skills">${head(k.skills,h.skills)}<div class="skills">${d.skills.map(([t,v])=>`<div class="card rv"><h3>${esc(t)}</h3>${chips(v)}</div>`).join('')}</div></section>
+<section class="s" id="education">${head(k.edu,h.edu)}<div class="grid2">${d.edu.map(e=>entry(e,h)).join('')}${entry({...d.vol,t:d.vol.t},h)}<article class="card rv"><h3>${esc(h.lang)}</h3><p class="d">${esc(d.langs)}</p></article></div></section>
+<section class="contact rv" id="contact"><p class="kicker">${esc(k.contact)}</p><h2 class="display grad">${esc(d.contactH)}</h2><p>${esc(d.contactP)}</p>
+ <div class="cta"><a class="btn main" href="mailto:Michalweb216@gmail.com" dir="ltr">Michalweb216@gmail.com</a><a class="btn" href="tel:+972533105019" dir="ltr">053-310-5019</a><a class="btn" href="Michal_Luzon_CV_2026.pdf" target="_blank" rel="noopener">${l==='he'?'קורות חיים (PDF)':'CV (PDF)'}</a></div></section>
+<footer>© ${new Date().getFullYear()} ${l==='he'?'מיכל לוזון':'Michal Luzon'}</footer>`;
+ document.querySelectorAll('#main .rv').forEach(n=>io?io.observe(n):n.classList.add('in'));
+ Game.setLang(l);
  try{localStorage.setItem('lang',l)}catch(e){}};
 document.getElementById('lang').addEventListener('click',()=>setLang(lang==='en'?'he':'en'));
 let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
