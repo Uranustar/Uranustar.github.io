@@ -61,6 +61,10 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .role{font-size:clamp(19px,2.2vw,24px);font-weight:600;margin:18px 0 0;color:var(--ink)}
 .tag{font-size:17.5px;color:var(--mute);margin:12px 0 0;max-width:50ch}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.stack span{font-size:13.5px;font-weight:500;padding:5px 12px;border-radius:9px;background:var(--card);border:1px solid var(--line);color:#d5dbea}
+.stack span.ai{border-color:rgba(94,234,212,.45);background:rgba(94,234,212,.1);color:var(--a2)}
+html[dir=rtl] .stack{justify-content:flex-start;flex-direction:row-reverse}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .15s,background .2s,box-shadow .2s}
 .btn:hover{background:var(--card2);transform:translateY(-2px)}
@@ -226,7 +230,8 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 0 40px}
    </div>
    <h1 class="display"><span class="grad" data-he="מיכל לוזון">Michal Luzon</span></h1>
    <p class="role" data-he="מפתחת Full-Stack עם לב של Backend">Full-Stack Developer with a Backend Heart</p>
-   <p class="tag" data-he="בונה מערכות שפשוט עובדות: שרתים יציבים, ממשקים נקיים, וחוויית משתמש שנעים לחזור אליה. בוגרת הנדסת תוכנה בהצטיינות.">I build systems that simply work: solid servers, clean APIs, and interfaces people enjoy coming back to. Software Engineering honors graduate.</p>
+   <p class="tag" data-he="בונה מערכות שפשוט עובדות: שרתים יציבים, ממשקים נקיים, וחוויית משתמש שנעים לחזור אליה, בעבודה יומיומית עם Claude AI. בוגרת הנדסת תוכנה בהצטיינות.">I build systems that simply work: solid servers, clean APIs, and interfaces people enjoy coming back to, working hand in hand with Claude AI every day. Software Engineering honors graduate.</p>
+   <div class="stack" dir="ltr"><span>Python</span><span>Java</span><span>FastAPI</span><span>Spring Boot</span><span>SQL</span><span>React</span><span>TypeScript</span><span>Angular</span><span>Docker</span><span class="ai">Claude AI</span></div>
    <div class="cta">
     <a class="btn main" href="Michal_Luzon_CV_2026.pdf" target="_blank" rel="noopener" data-he="הורדת קורות חיים (PDF)">Download CV (PDF)</a>
     <a class="btn" href="mailto:Michalweb216@gmail.com" data-he="שליחת אימייל">Send an email</a>
