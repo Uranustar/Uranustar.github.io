@@ -155,6 +155,9 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-bottom:32px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
 .skills h3{font-size:16px;color:var(--mute);font-weight:600}
 
+.aisite{margin:20px 0 0;font-size:15px;color:var(--a2)}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge.ai{border-color:rgba(142,162,255,.4);background:rgba(142,162,255,.1)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 
 .contact{text-align:center;padding:56px 24px;border-radius:26px;border:1px solid var(--line);
@@ -204,6 +207,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 0 40px}
   <a class="logo display" href="#top"><b>ML</b><span data-he="מיכל לוזון">Michal Luzon</span></a>
   <nav class="links" aria-label="Sections">
    <a href="#about" data-he="עליי">About</a>
+   <a href="#ai" data-he="AI">AI</a>
    <a href="#experience" data-he="ניסיון">Experience</a>
    <a href="#projects" data-he="פרויקטים">Projects</a>
    <a href="#skills" data-he="כישורים">Skills</a>
@@ -216,7 +220,10 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 0 40px}
 <div class="wrap" id="top">
  <div class="hero">
   <div>
-   <span class="badge" data-he="&lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;זמינה לעבודה"><i aria-hidden="true"></i>Available for work</span>
+   <div class="badges">
+    <span class="badge" data-he="&lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;זמינה לעבודה"><i aria-hidden="true"></i>Available for work</span>
+    <a class="badge ai" href="#ai" data-he="✦ מפתחת עם Claude AI">✦ Builds with Claude AI</a>
+   </div>
    <h1 class="display"><span class="grad" data-he="מיכל לוזון">Michal Luzon</span></h1>
    <p class="role" data-he="מפתחת Full-Stack עם דגש על Backend">Full-Stack Developer, Backend Focus</p>
    <p class="tag" data-he="אני בונה שירותי Backend ו-REST APIs ב-Python וב-Java, ואת צד הלקוח ב-React וב-Angular. בוגרת הנדסת תוכנה בהצטיינות.">I build backend services and REST APIs in Python and Java, with React and Angular clients. Software Engineering honors graduate.</p>
@@ -293,6 +300,11 @@ en:{
   {t:'Software Engineering',o:'Kama-Tech & MAHAT',w:'2024 – 2026',d:'Graduated with honors, 98+ on all MAHAT exams. Algorithms, OOP, operating systems, networking, advanced mathematics.'},
   {t:'Business Automation Specialist',o:'Sagi Shani Automation School',w:'Feb 2025 – Nov 2025'}],
  vol:{t:'Volunteer, Ezer Mitzion',w:'2021 – Present',d:'Supporting families facing severe medical challenges.'},
+ ai:{k:'AI',h:'Building with AI',p:'I work with Claude, Anthropic\'s AI, every day as part of how I build software. I follow new AI tools and releases closely, keep my skills up to date, and keep learning on my own.',
+  c:[{t:'Daily work with Claude',d:'Planning architecture, writing and reviewing code, debugging and writing tests, so I get from idea to working product faster without giving up on quality.'},
+   {t:'Building with Claude course',o:'Clearly',d:'Completed a course on building software with Claude.'},
+   {t:'Always learning',d:'I keep up with what is new in AI and development tools, try them hands-on, and teach myself what each project needs.'}],
+  site:'This site, including the Connect Four engine at the top, was built with Claude.'},
  langs:'Hebrew, native. English, working proficiency.',
  title:'Michal Luzon | Full-Stack Developer, Backend Focus',btn:'עברית',btnL:'he'
 },
@@ -330,6 +342,11 @@ he:{
   {t:'הנדסאית תוכנה',o:'קמא-טק ומה"ט',w:'2024 – 2026',d:'סיום בהצטיינות, 98+ בכל מבחני מה"ט. אלגוריתמים, תכנות מונחה עצמים, מערכות הפעלה, תקשורת מחשבים, מתמטיקה מתקדמת.'},
   {t:'מומחית אוטומציה עסקית',o:'בית הספר לאוטומציה של שגיא שני',w:'פברואר 2025 – נובמבר 2025'}],
  vol:{t:'מתנדבת, עזר מציון',w:'2021 – היום',d:'ליווי ותמיכה במשפחות המתמודדות עם אתגרים רפואיים קשים.'},
+ ai:{k:'AI',h:'פיתוח עם בינה מלאכותית',p:'אני עובדת עם Claude, הבינה המלאכותית של Anthropic, כל יום כחלק מהדרך שבה אני בונה תוכנה. אני עוקבת מקרוב אחרי כלים וחידושים בתחום, מתעדכנת כל הזמן ולומדת לבד.',
+  c:[{t:'עבודה יומיומית עם Claude',d:'תכנון ארכיטקטורה, כתיבה וסקירה של קוד, דיבאגינג וכתיבת בדיקות, כדי להגיע מרעיון למוצר עובד מהר יותר, בלי לוותר על איכות.'},
+   {t:'קורס פיתוח עם Claude',o:'קלירלי',d:'סיימתי קורס לבניית תוכנה עם Claude.'},
+   {t:'לומדת כל הזמן',d:'מתעדכנת בחידושים בעולם ה-AI וכלי הפיתוח, מתנסה בהם בפועל ולומדת לבד את מה שכל פרויקט צריך.'}],
+  site:'האתר הזה, כולל מנוע "ארבע בשורה" שבראש הדף, נבנה עם Claude.'},
  langs:'עברית, שפת אם. אנגלית, רמה טובה.',
  title:'מיכל לוזון | מפתחת Full-Stack עם דגש על Backend',btn:'English',btnL:'en'
 }};
@@ -344,7 +361,7 @@ const T={
   seesWin:'The engine sees a forced win. Your move.',seesLoss:'The engine is in trouble. Your move.',
   w:'wins',l:'losses',d:'draws',nodes:(n,ms)=>`Evaluated ${n} positions in ${ms} ms`,
   newGame:'New game',you:'You',engine:'Engine',howT:'How the engine decides',
-  how:'A Connect Four engine I wrote in plain JavaScript. Before each move it searches the tree of possible continuations (negamax with alpha-beta pruning), down to a depth set by the level, assuming both sides play their best. Each leaf is scored by open lines and control of the center column. The numbers under the board are its score per column; ∞ means a forced win. Every win unlocks a deeper search.'},
+  how:'A Connect Four engine in plain JavaScript, built with Claude. Before each move it searches the tree of possible continuations (negamax with alpha-beta pruning), down to a depth set by the level, assuming both sides play their best. Each leaf is scored by open lines and control of the center column. The numbers under the board are its score per column; ∞ means a forced win. Every win unlocks a deeper search.'},
  he:{label:'דמו חי',title:'נסו לנצח את הבוט שלי',levels:['ג׳וניור','מידל','סניור','ארכיטקט'],locked:'נעול',
   yourTurn:'תורכם. לחצו על עמודה.',thinking:'המנוע חושב…',
   unlocked:n=>`ניצחתם! רמת "${n}" נפתחה.`,won:'ניצחתם!',beatMax:'ניצחתם את הרמה העמוקה ביותר. מרשים.',
@@ -352,7 +369,7 @@ const T={
   seesWin:'המנוע רואה ניצחון בכפייה. תורכם.',seesLoss:'המנוע בצרה. תורכם.',
   w:'ניצחונות',l:'הפסדים',d:'תיקו',nodes:(n,ms)=>`המנוע בדק ${n} מצבים ב-${ms} מ״ש`,
   newGame:'משחק חדש',you:'אתם',engine:'המנוע',howT:'איך המנוע מחליט',
-  how:'מנוע "ארבע בשורה" שכתבתי ב-JavaScript נקי. לפני כל מהלך הוא סורק את עץ ההמשכים האפשריים (negamax עם גיזום אלפא־בטא) עד עומק שנקבע לפי הרמה, בהנחה ששני הצדדים משחקים במיטבם. כל מצב בקצה העץ מקבל ציון לפי רצפים פתוחים ושליטה בעמודה האמצעית. המספרים מתחת ללוח הם הציון של כל עמודה; ∞ פירושו ניצחון בכפייה. כל ניצחון פותח חיפוש עמוק יותר.'}};
+  how:'מנוע "ארבע בשורה" ב-JavaScript נקי, שנבנה עם Claude. לפני כל מהלך הוא סורק את עץ ההמשכים האפשריים (negamax עם גיזום אלפא־בטא) עד עומק שנקבע לפי הרמה, בהנחה ששני הצדדים משחקים במיטבם. כל מצב בקצה העץ מקבל ציון לפי רצפים פתוחים ושליטה בעמודה האמצעית. המספרים מתחת ללוח הם הציון של כל עמודה; ∞ פירושו ניצחון בכפייה. כל ניצחון פותח חיפוש עמוק יותר.'}};
 const R=6,C=7,H=1,B=2,ORDER=[3,2,4,1,5,0,6],DEPTH=[1,3,5,7],RAND=[.35,.08,0,0];
 const WIN=[];
 for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){
@@ -456,6 +473,8 @@ const setLang=l=>{lang=l;const d=D[l],h=d.h,k=d.k;
  document.getElementById('main').innerHTML=`
 <div class="stats">${d.facts.map(([n,t])=>`<div class="stat rv"><b class="grad display${n.length>4?' sm':''}" dir="ltr">${esc(n.replace(/\u200e/g,''))}</b><span>${esc(t)}</span></div>`).join('')}</div>
 <section class="s" id="about">${head(k.about,h.about)}<p class="about rv">${esc(d.summary)}</p></section>
+<section class="s" id="ai">${head(d.ai.k,d.ai.h)}<p class="about rv">${esc(d.ai.p)}</p>
+ <div class="grid3" style="margin-top:28px">${d.ai.c.map(e=>entry(e,h)).join('')}</div><p class="aisite rv">✦ ${esc(d.ai.site)}</p></section>
 <section class="s" id="experience">${head(k.exp,h.exp)}<div class="tl">${d.exp.map(e=>entry(e,h)).join('')}</div></section>
 <section class="s" id="projects">${head(k.proj,h.proj)}<div class="grid3">${d.proj.map(e=>entry(e,h,{team:1,chips:1})).join('')}</div></section>
 <section class="s" id="skills">${head(k.skills,h.skills)}<div class="skills">${d.skills.map(([t,v])=>`<div class="card rv"><h3>${esc(t)}</h3>${chips(v)}</div>`).join('')}</div></section>
