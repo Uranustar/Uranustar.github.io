@@ -66,14 +66,14 @@ export function rings() {
 }
 
 /** Letters: the word is drawn on a small hidden canvas, and every dark spot gets a stone. */
-export function word(text, max, wide = 8.6, kind = 3, family = '"Heebo",Arial,sans-serif') {
+export function word(text, max, wide = 8.6, kind = 3, family = '"IBM Plex Sans Hebrew",Arial,sans-serif') {
   const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
   const words = text.trim().split(/\s+/), lines = [];
   // two lines at most, as even as possible
   let best = [text.trim()], score = text.length;
   for (let i = 1; i < words.length; i++) { const two = [words.slice(0, i).join(" "), words.slice(i).join(" ")], m = Math.max(...two.map((t) => t.length)) + 2.5; if (m < score) { score = m; best = two; } }
   lines.push(...best);
-  const heb = /[א-ת]/.test(text), font = (n) => (g.font = `800 ${n}px ${family}`);
+  const heb = /[א-ת]/.test(text), font = (n) => (g.font = `700 ${n}px ${family}`);
   font(200); const across = Math.max(...lines.map((l) => g.measureText(l).width)), size = Math.min(560, (200 * 860) / Math.max(1, across));
   c.width = 900; c.height = Math.ceil(size * (1.04 * lines.length + 0.2));
   g.textAlign = "center"; g.textBaseline = "middle"; g.direction = heb ? "rtl" : "ltr"; font(size);
@@ -88,6 +88,20 @@ export function word(text, max, wide = 8.6, kind = 3, family = '"Heebo",Arial,sa
       for (const [x, y] of spots) for (const z of [0.5, -0.5]) out.push([(x - 450) * k, (c.height / 2 - y) * k, z * s, s * 0.96, z < 0 ? 1 : rnd() < 0.05 ? 2 : kind]);
       return out;
     }
+  }
+  return [];
+}
+
+/** A sign over the door: one line, one stone deep, as fine as the number of stones allows. */
+export function sign(text, max, kind) {
+  const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true }), font = (n) => (g.font = `700 ${n}px "IBM Plex Sans Hebrew",Arial,sans-serif`);
+  font(200); const size = Math.min(215, (200 * 1160) / Math.max(1, g.measureText(text).width));
+  c.width = 1200; c.height = Math.ceil(size * 1.25); g.textAlign = "center"; g.textBaseline = "middle"; g.direction = /[א-ת]/.test(text) ? "rtl" : "ltr"; font(size); g.fillText(text, 600, c.height / 2);
+  const px = g.getImageData(0, 0, 1200, c.height).data, k = 6.7 / 1200;
+  for (let step = 12; step < 60; step++) {
+    const out = [], s = step * k;
+    for (let y = step / 2; y < c.height; y += step) for (let x = step / 2; x < 1200; x += step) if (px[((y | 0) * 1200 + (x | 0)) * 4 + 3] > 120) out.push([(x - 600) * k, (c.height / 2 - y) * k + 0.14, 7 * U + 0.23 + s / 2, s * 0.96, kind]);
+    if (out.length <= max) return out;
   }
   return [];
 }
