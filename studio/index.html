@@ -5,9 +5,9 @@
 <title>Michal | אתרים ומערכות לעסקים ולעמותות</title>
 <meta name="description" content="אתרים שמרגישים בית, ומערכות שעובדות מאחוריהם. לעסקים ולעמותות.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07242f">
+<meta name="theme-color" content="#dfeae3">
 <link rel="canonical" href="https://uranustar.github.io/studio/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c3a47'/%3E%3Cpath d='M10 50V26L21 14l11 12 11-12 11 12v24' fill='none' stroke='%23fff1de' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='28' y='36' width='8' height='14' fill='%23ffc774'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c5147'/%3E%3Cpath d='M10 50V26L21 14l11 12 11-12 11 12v24' fill='none' stroke='%23fff1de' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='28' y='36' width='8' height='14' fill='%23ffc774'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="אתר שמרגיש בית | Michal">
 <meta property="og:description" content="אתרים ומערכות לעסקים ולעמותות. יפה מבחוץ, ומאחור ראש שעובד.">
@@ -17,14 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;700&display=swap">
 <style>
-/* The page starts at night in deep petrol, with one lit door, and ends in the morning. The house is bottle green, the roof is clay. One 3D scene; the words float over it. Until the scene is ready every act is a night act, so the words can be read without it. */
-:root,:root[data-theme]{color-scheme:light;--ink:#0b2f26;--text:#0b2f26;--soft:#173f34;--halo:246 242 230;--stone:#fff1de;--lamp:#ffc774;--clay:#b0430f}
-.act{--text:#fff1de;--soft:#f3dfc8;--halo:5 24 32}.three .act:not(.night){--text:#0b2f26;--soft:#173f34;--halo:246 242 230}
+/* Light oak and soft pastels. One 3D scene made of the same stones; the words float over it, and can be read without it. */
+:root,:root[data-theme]{color-scheme:light;--ink:#234b40;--text:#17382f;--soft:#294a40;--halo:246 242 230;--stone:#fff1de;--lamp:#ffc774;--clay:#a8553f}
+.act{--text:#17382f;--soft:#294a40;--halo:252 248 240}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{overflow-x:clip}
-body{margin:0;background:radial-gradient(90% 80% at 30% 60%,#14535f,#05202a 80%) fixed;color:var(--text);font:400 18px/1.75 "IBM Plex Sans Hebrew",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(200deg,#cfe4e0,#fcf8f0 45%,#f1dfca);color:var(--text);font:400 18px/1.75 "IBM Plex Sans Hebrew",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"IBM Plex Sans Hebrew",Arial,sans-serif;font-weight:300;line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
-h1{font-size:clamp(54px,7.6vw,124px);font-weight:200}h2{font-size:clamp(40px,4.7vw,74px)}.three body{background:#031820}h3{font-size:30px}
+h1{font-size:clamp(54px,7.6vw,124px);font-weight:200}h2{font-size:clamp(40px,4.7vw,74px)}.three body{background:#f6efe3}h3{font-size:30px}
 p{margin:0;text-wrap:pretty}a{color:inherit}
 #sky{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;display:block}
 main,header,footer{position:relative;z-index:1}
@@ -35,18 +35,13 @@ main,header,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<style>
-[data-look] .top .btn{--text:#10362c}[data-look=wood] #write,[data-look=wood] #faq,[data-look=wood] footer{background:#17382d}[data-look=pastel] #write,[data-look=pastel] #faq,[data-look=pastel] footer{background:#2f544b}[data-look=wood] #rail i{background:#8a5a2c}[data-look=pastel] #rail i{background:#d98d79}[data-look=wood].three body{background:#efe6d4}[data-look=pastel].three body{background:#f7ede6}
-[data-look=wood] #desk [data-n="0"]{background:#17382d}[data-look=wood] #desk [data-n="2"]{background:#74441b}[data-look=pastel] #desk [data-n="0"]{background:#a64a33}[data-look=pastel] #desk [data-n="2"]{background:#3d6758}
-[data-look] .hint::before{background:linear-gradient(transparent,#a9683a)}
-</style>
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <style>
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,18px);pointer-events:none}.top>*{pointer-events:auto}
-.top{--text:#fff1de}.three:not(.dark) .top{--text:#0b2f26}.logo,.top .btn{transition:color .6s,background .4s}.logo{display:block;color:var(--text);text-decoration:none;padding:6px 0}.logo svg{display:block;height:34px;width:auto;overflow:visible}.logo path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.logo .win{fill:var(--lamp);stroke:none;filter:drop-shadow(0 0 5px var(--lamp))}.three:not(.dark) .logo .win{fill:#e2621f;filter:none}
-.top .btn{background:rgb(4 26 34/.45)}.three:not(.dark) .top .btn{background:rgb(248 244 232/.6)}.top .btn{min-height:46px;font-size:16px;padding:6px 24px}
-#rail{position:fixed;z-index:4;inset-inline-end:max(1.6vw,8px);top:50%;transform:translateY(-50%);width:2px;height:26vh;background:rgb(190 120 70/.22);border-radius:9px}#rail i{position:absolute;inset:0 0 auto;height:100%;transform-origin:0 0;transform:scaleY(0);background:#d5571b;border-radius:9px}
+.top{--text:#17382f}.three.dark .top{--text:#fff1de}.logo,.top .btn{transition:color .6s,background .4s}.logo{display:block;color:var(--text);text-decoration:none;padding:6px 0}.logo svg{display:block;height:34px;width:auto;overflow:visible}.logo path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.logo .win{fill:var(--lamp);stroke:none;filter:drop-shadow(0 0 5px var(--lamp))}.three:not(.dark) .logo .win{fill:#c0694f;filter:none}
+.top .btn{background:rgb(252 248 240/.65)}.three.dark .top .btn{background:rgb(20 50 42/.4)}.top .btn{min-height:46px;font-size:16px;padding:6px 24px}
+#rail{position:fixed;z-index:4;inset-inline-end:max(1.6vw,8px);top:50%;transform:translateY(-50%);width:2px;height:26vh;background:rgb(190 120 70/.22);border-radius:9px}#rail i{position:absolute;inset:0 0 auto;height:100%;transform-origin:0 0;transform:scaleY(0);background:#b9785a;border-radius:9px}
 @media(max-width:700px){#rail{display:none}}
 </style>
 <header class="top">
@@ -60,31 +55,31 @@ main,header,footer{position:relative;z-index:1}
 .act{overflow-x:clip;min-height:170svh;padding:0 max(6vw,20px);pointer-events:none}.act>div{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;width:min(46%,620px);will-change:opacity}
 .act>div{isolation:isolate}.act>div::before{content:"";position:absolute;z-index:-1;inset:8% -14% 8% -22%;background:radial-gradient(closest-side,rgb(var(--halo)/.66),transparent)}
 .act a,.act button,.act input,.act label{pointer-events:auto}.act.off *{pointer-events:none}.act p{font-size:20px;max-width:27em;color:var(--soft)}.act{color:var(--text)}
-#home{min-height:150svh}#home>div{gap:16px}#home .what{font-size:clamp(21px,2vw,27px);font-weight:500;color:var(--text)}.hint{display:flex;gap:14px;align-items:center;font-size:17px!important}.hint::before{content:"";width:1px;height:56px;background:linear-gradient(transparent,var(--lamp));animation:fall 2.6s ease-in-out infinite;transform-origin:top}@keyframes fall{0%{transform:scaleY(0)}60%,100%{transform:scaleY(1);opacity:0}}
-#flow{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:21px}#flow li{display:flex;gap:18px;align-items:center;opacity:.55;transition:opacity .6s}#flow li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--stone);transition:.6s}#flow li.on{opacity:1}#flow li.on::before{background:var(--lamp);box-shadow:0 0 22px 3px var(--lamp)}
-#name{width:min(100%,460px);min-height:72px;padding:4px 2px;border:0;border-bottom:2px solid currentColor;background:transparent;color:var(--text);font:300 38px "IBM Plex Sans Hebrew",Arial,sans-serif;caret-color:var(--lamp)}#name::placeholder{color:rgb(255 241 222/.72)}#name:focus{outline:0;border-color:var(--lamp);box-shadow:0 2px 0 var(--lamp)}
+#home{min-height:150svh}#home>div{gap:16px}#home .what{font-size:clamp(21px,2vw,27px);font-weight:500;color:var(--text)}.hint{display:flex;gap:14px;align-items:center;font-size:17px!important}.hint::before{content:"";width:1px;height:56px;background:linear-gradient(transparent,#a9683a);animation:fall 2.6s ease-in-out infinite;transform-origin:top}@keyframes fall{0%{transform:scaleY(0)}60%,100%{transform:scaleY(1);opacity:0}}
+#flow{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:21px}#flow li{display:flex;gap:18px;align-items:center;opacity:.8;transition:opacity .6s}#flow li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8a5730;transition:.6s}#flow li.on{opacity:1}#flow li.on::before{background:#c9824a;box-shadow:0 0 18px 2px #f0c48f}
+#name{width:min(100%,460px);min-height:72px;padding:4px 2px;border:0;border-bottom:2px solid currentColor;background:transparent;color:var(--text);font:300 38px "IBM Plex Sans Hebrew",Arial,sans-serif;caret-color:#a9683a}#name::placeholder{color:rgb(23 56 47/.6)}#name:focus{outline:0;border-color:#a9683a;box-shadow:0 2px 0 #a9683a}
 .small{font-size:16px!important}
 @media(max-width:900px){.act>div::before{inset:46% -8% 0}.act>div{width:100%;justify-content:flex-end;padding-bottom:max(7svh,40px);gap:16px}.act p{font-size:18px}#flow{font-size:18px;gap:9px}h1{font-size:clamp(52px,15vw,96px)}h2{font-size:clamp(38px,10vw,64px)}}
 </style>
 <main>
-<section class="act night" id="home" data-s="house"><div>
+<section class="act" id="home" data-s="house"><div>
   <h1>אתר שמרגיש בית.</h1>
   <p class="what">אתרים ומערכות לעסקים ולעמותות.</p>
   <p id="forwhom">יפה מבחוץ. ומאחור, אבן אחרי אבן, ראש שעובד.</p>
   <p class="hint">לגלול פנימה</p>
 </div></section>
 
-<section class="act night" data-s="boom"><div>
+<section class="act" data-s="boom"><div>
   <h2>כולם רואים את החזית.</h2>
   <p>דף יפה, צבעים, כפתור. ואז מישהו לוחץ עליו, וכאן מתחיל מה שלא רואים.</p>
 </div></section>
 
-<section class="act night" id="inside" data-s="rings"><div>
+<section class="act" id="inside" data-s="rings"><div>
   <h2>אני בונה גם את מה שבפנים.</h2>
   <ul id="flow"><li>הודעה נכנסת, ולא הולכת לאיבוד</li><li>נשמרת ברשימה, עם סטטוס</li><li>מייל תודה יוצא לבד</li><li>ובבוקר הכול מחכה במסך אחד</li></ul>
 </div></section>
 
-<section class="act night" id="yours" data-s="name"><div>
+<section class="act" id="yours" data-s="name"><div>
   <h2>ועכשיו שלכם.</h2>
   <label for="name">איך קוראים לעסק או לעמותה? האבנים כבר יסתדרו</label>
   <input id="name" maxlength="18" autocomplete="organization" placeholder="כותבים כאן">
@@ -104,7 +99,7 @@ main,header,footer{position:relative;z-index:1}
 
 <style>
 #desk{list-style:none;margin:0;padding:0;width:min(100%,440px)}#desk li{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid rgb(11 47 38/.22);font-size:17px;line-height:1.35}#desk li:last-child{border-bottom:1px solid rgb(11 47 38/.22)}#desk span{flex:1}#desk b{font-weight:500}
-#desk button{min-width:104px;min-height:44px;padding:4px 14px;border:0;border-radius:99px;font:500 16px "IBM Plex Sans Hebrew",Arial,sans-serif;cursor:pointer;transition:background .4s,color .4s}#desk [data-n="0"]{background:#a33d0c;color:#fff}#desk [data-n="1"]{background:#fff1d6;color:#0b2f26}#desk [data-n="2"]{background:#0b2f26;color:#fff1de}
+#desk button{min-width:104px;min-height:44px;padding:4px 14px;border:0;border-radius:99px;font:500 16px "IBM Plex Sans Hebrew",Arial,sans-serif;cursor:pointer;transition:background .4s,color .4s}#desk [data-n="0"]{background:#3d6a5b;color:#fff}#desk [data-n="1"]{background:#fff1d6;color:#2c5147}#desk [data-n="2"]{background:#8a5730;color:#fff}
 @media(max-width:900px){#system p{font-size:17px;line-height:1.5}#desk li{padding:4px 0;font-size:16px}}
 </style>
 <section class="act" id="system" data-s="dash"><div>
@@ -131,9 +126,9 @@ main,header,footer{position:relative;z-index:1}
 
 <style>
 #talk{min-height:170svh}#talk>div{gap:20px}.mail{display:flex;flex-wrap:wrap;gap:12px}
-#faq{padding:clamp(60px,8vw,110px) max(6vw,20px);background:#0b2f26;color:#fff1de;position:relative}#faq>div{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 60px}
+#faq{padding:clamp(60px,8vw,110px) max(6vw,20px);background:#2c5147;color:#fff1de;position:relative}#faq>div{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 60px}
 #faq details{border-top:1px solid rgb(243 231 211/.25)}#faq details:last-child{border-bottom:1px solid rgb(243 231 211/.25)}#faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;cursor:pointer;list-style:none;padding:20px 0;font:300 25px/1.3 "IBM Plex Sans Hebrew",Arial,sans-serif}#faq summary::-webkit-details-marker{display:none}#faq summary::after{content:"";flex:none;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--stone);transition:.5s}#faq [open] summary::after{background:var(--lamp);box-shadow:0 0 18px 2px var(--lamp)}#faq details p{padding:0 0 24px;max-width:36em;color:#f3dfc6}
-footer{background:#0b2f26;color:#fff1de;padding:22px max(6vw,20px)}footer div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}footer a{display:inline-block;padding:10px 0}footer nav{display:flex;gap:26px}
+footer{background:#2c5147;color:#fff1de;padding:22px max(6vw,20px)}footer div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}footer a{display:inline-block;padding:10px 0}footer nav{display:flex;gap:26px}
 @media(max-width:800px){#faq>div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="act" id="talk" data-s="home"><div>
@@ -142,11 +137,13 @@ footer{background:#0b2f26;color:#fff1de;padding:22px max(6vw,20px)}footer div{ma
   <a class="btn" href="#write">כותבים לי</a>
 </div></section>
 <style>
-#write{position:relative;background:#0b2f26;color:#fff1de;padding:clamp(70px,9vw,130px) max(6vw,20px) clamp(20px,3vw,40px);scroll-margin-top:0}#write>div{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 60px}#write .side{display:grid;gap:20px;align-content:start}#write .side p{color:#f3dfc6;max-width:22em}
+#write{position:relative;background:#2c5147;color:#fff1de;padding:clamp(70px,9vw,130px) max(6vw,20px) clamp(20px,3vw,40px);scroll-margin-top:0}#write>div{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 60px}#write .side{display:grid;gap:20px;align-content:start}#write .side p{color:#f3dfc6;max-width:22em}
 #form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}#form .full{grid-column:1/-1}#form label{display:grid;gap:4px;font-weight:500}#form small{font-size:16px;font-weight:400;color:#dccbb1}
 #form input,#form textarea{width:100%;padding:10px 2px;border:0;border-bottom:1.5px solid rgb(255 241 222/.55);border-radius:0;background:transparent;color:#fff1de;font:400 20px/1.5 "IBM Plex Sans Hebrew",Arial,sans-serif;caret-color:var(--lamp)}#form textarea{min-height:128px;resize:vertical}#form input:focus,#form textarea:focus{outline:0;border-color:var(--lamp);box-shadow:0 1.5px 0 var(--lamp)}#form [aria-invalid=true]{border-color:#ffab7a}#form [dir=ltr]{text-align:right}
-#form .err{color:#ffc09a;font-size:16px;font-weight:400}#form .btn{background:var(--lamp);color:#0b2f26;min-width:170px}#form .btn:hover{background:#ffd9a0}#form .btn:disabled{opacity:.7;cursor:progress}#form .end{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}#form .end p{flex:1 1 260px;font-size:16px;line-height:1.5;color:#dccbb1}
-#form .trap{position:absolute;inset-inline-start:-9999px;height:1px;overflow:hidden}#formSays:empty{display:none}#formSays{font-size:18px;color:#ffc09a}#sent h3{font-size:clamp(30px,3.4vw,46px);margin-bottom:14px}#sent:focus{outline:0}
+#form .err{color:#ffc09a;font-size:16px;font-weight:400}#form .btn{background:var(--lamp);color:#2c5147;min-width:170px}#form .btn:hover{background:#ffd9a0}#form .btn:disabled{opacity:.7;cursor:progress}#form .end{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}#form .end p{flex:1 1 260px;font-size:16px;line-height:1.5;color:#dccbb1}
+#form .trap{position:absolute;inset-inline-start:-9999px;height:1px;overflow:hidden}#formSays:empty{display:none}#formSays{font-size:18px;color:#ffc09a}#sent h2{margin-bottom:16px}#sent:focus{outline:0}
+#write{transition:background .9s,color .9s}.three #write.done{background:transparent;color:#17382f;min-height:100svh;display:grid;align-items:center;padding-block:100px}.three #write.done>div{width:100%}#write.done .side{grid-column:1/-1;max-width:min(46%,560px)}#write.done .side>:not(#sent){display:none}.three #write.done #sent p{color:#294a40}#write.done>div>div:last-child{display:none}
+@media(max-width:900px){.three #write.done{align-items:end;padding-block:60vh 60px}#write.done .side{max-width:none}}
 .mail{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:17px}.mail a{padding:8px 0}.mail button{min-height:44px;padding:4px 0;border:0;background:none;color:var(--lamp);font:500 16px "IBM Plex Sans Hebrew",Arial,sans-serif;cursor:pointer}
 @media(max-width:800px){#write{padding-top:112px}#write>div{grid-template-columns:minmax(0,1fr)}#form{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -155,6 +152,7 @@ footer{background:#0b2f26;color:#fff1de;padding:22px max(6vw,20px)}footer div{ma
     <h2 id="writeT">ספרו לי</h2>
     <p>כמה מילים מספיקות. אני קוראת כל הודעה בעצמי.</p>
     <div class="mail"><a id="mail" href="mailto:michalweb216@gmail.com"><bdi dir="ltr">michalweb216@gmail.com</bdi></a><button id="copy" type="button">להעתיק את הכתובת</button></div>
+    <div id="sent" tabindex="-1" role="status" hidden><h2 id="thanks">ההודעה נשלחה.</h2><p>אחזור אליכם בהקדם. בדקות הקרובות אמור להגיע אליכם גם מייל אישור, ואם הוא לא שם, כדאי להציץ בספאם.</p></div>
   </div>
   <div>
     <form id="form" novalidate>
@@ -166,7 +164,6 @@ footer{background:#0b2f26;color:#fff1de;padding:22px max(6vw,20px)}footer div{ma
       <p class="full" id="formSays" role="alert"></p>
       <div class="full end"><button class="btn" type="submit">שליחה</button><p>הפרטים נשמרים בחשבון הגוגל שלי, ומשמשים רק כדי לחזור אליכם.</p></div>
     </form>
-    <div id="sent" tabindex="-1" role="status" hidden><h3>ההודעה נשלחה.</h3><p>אחזור אליכם בהקדם. בדקות הקרובות אמור להגיע אליכם גם מייל אישור, ואם הוא לא שם, כדאי להציץ בספאם.</p></div>
   </div>
 </div></section>
 <section id="faq"><div>
@@ -208,13 +205,13 @@ const test={name:v=>v?'':'חסר שם',mail:v=>/^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^
 for(const k in test)el[k].addEventListener('input',()=>el[k].hasAttribute('aria-invalid')&&bad(el[k],test[k](el[k].value.trim())));
 f.addEventListener('submit',async e=>{e.preventDefault();const wrong=Object.keys(test).filter(k=>bad(el[k],test[k](el[k].value.trim())));if(wrong.length){el[wrong[0]].focus();return}
 const d=Object.fromEntries(new FormData(f)),say2=$('formSays');say2.textContent='';b.disabled=true;b.textContent='שולחת';
-try{if(Date.now()-born<2500)await new Promise(r=>setTimeout(r,1500));const r=await fetch(FORM,{method:'POST',body:JSON.stringify(d),signal:AbortSignal.timeout(30000)}),j=await r.json();if(!j.ok)throw j.why;f.hidden=true;$('sent').hidden=false;$('sent').focus()}
+try{if(Date.now()-born<2500)await new Promise(r=>setTimeout(r,1500));const r=await fetch(FORM,{method:'POST',body:JSON.stringify(d),signal:AbortSignal.timeout(30000)}),j=await r.json();if(!j.ok)throw j.why;$('thanks').textContent=`תודה, ${d.name.trim().split(/\s+/)[0].slice(0,16)}.`;$('sent').querySelector('p').textContent='ההודעה נשלחה. '+$('sent').querySelector('p').textContent;$('sent').hidden=false;$('write').classList.add('done');dispatchEvent(new Event('sent'));$('write').scrollIntoView({behavior:'instant'});$('sent').focus({preventScroll:true})}
 catch{say2.innerHTML='ההודעה לא נשלחה. מה שכתבתם עדיין כאן, ואפשר לנסות שוב או <a>לשלוח אותה במייל</a>.';say2.querySelector('a').href='mailto:michalweb216@gmail.com?subject='+encodeURIComponent('פנייה מהאתר: '+d.name)+'&body='+encodeURIComponent(d.text+'\n\n'+d.name+'\n'+d.phone)}
 b.disabled=false;b.textContent='שליחה'});
 }
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('michalweb216@gmail.com');e.target.textContent='הועתק'}catch{e.target.textContent='אפשר לסמן ולהעתיק'}setTimeout(()=>e.target.textContent='להעתיק את הכתובת',2500)});
 }
 </script>
-<script type="module" src="main.js?v=11"></script>
+<script type="module" src="main.js?v=13"></script>
 </body>
 </html>
