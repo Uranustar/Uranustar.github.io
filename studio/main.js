@@ -141,9 +141,24 @@ function start() {
   const halos = [[-2.31, -1.47, 3.5, 3.6], [2.31, -1.47, 3.5, 3.6], [0, 1.68, 3.3, 2.7], [0, -2.6, 3.4, 4.4], [4.2, -1.47, 1.26, 3], [4.2, -1.47, -1.26, 3]].map(([x, y, z, k]) => { const h = spr(k); h.material.map = soft; h.position.set(x, y, z); h.material.color.set("#ff9a3c"); return h; });
 
   // ---- a paper plane: it leaves the upper window, goes around the house and lays the path. At the end it brings the message back ----
-  const paper = new T.BufferGeometry(); paper.setAttribute("position", new T.Float32BufferAttribute([0, 0, 1, -0.62, 0.1, -0.75, -0.09, 0, -0.75, 0, 0, 1, 0.09, 0, -0.75, 0.62, 0.1, -0.75, 0, 0, 1, -0.09, 0, -0.75, 0, -0.34, -0.7, 0, 0, 1, 0, -0.34, -0.7, 0.09, 0, -0.75], 3)); paper.computeVertexNormals();
-  const plane3 = new T.Mesh(paper, new T.MeshStandardMaterial({ color: "#fffaf0", emissive: "#8d9a90", emissiveIntensity: 0.35, side: T.DoubleSide, roughness: 0.9, flatShading: true })); plane3.visible = false; stones.add(plane3);
-  const puff = Array.from({ length: 16 }, () => { const m = new T.Mesh(new T.PlaneGeometry(0.11, 0.11), new T.MeshBasicMaterial({ color: "#7fa08f", transparent: true, depthWrite: false })); m.visible = false; stones.add(m); return m; });
+  // it is built like everything else here, out of wood too: very small stones of pale birch, so it is seen in front of the oak
+  const paper = (() => {
+    const b = softBox(0.1), bp = b.attributes.position.array, bn = b.attributes.normal.array, bi = b.index.array, P = [], M = [], C = [], I = [], c = 0.074, x = new T.Vector3(), y = new T.Vector3(), z = new T.Vector3(), v = new T.Vector3();
+    const wing = (nose, inner, outer, oak) => { // one triangle, paved row after row from the nose back
+      z.copy(nose).sub(inner).normalize(); y.copy(outer).sub(inner).cross(z).normalize(); x.copy(y).cross(z).normalize(); if (x.dot(v.copy(outer).sub(inner)) < 0) { x.negate(); y.negate(); }
+      const len = nose.distanceTo(inner), wide = v.copy(outer).sub(inner).dot(x);
+      for (let q = c / 2; q < len; q += c) for (let r = c / 2; r < Math.max(c * 0.9, wide * (q / len)); r += c) {
+        const o = P.length / 3, t = rnd(), tone = oak ? [0.86 + t * 0.14, 0.74 + t * 0.16, 0.55 + t * 0.18] : [0.2 + t * 0.12, 0.38 + t * 0.12, 0.31 + t * 0.11];
+        for (let n = 0; n < bp.length; n += 3) { v.copy(nose).addScaledVector(z, -q + bp[n + 2] * c * 0.94).addScaledVector(x, r + bp[n] * c * 0.94).addScaledVector(y, bp[n + 1] * c * 0.94); P.push(v.x, v.y, v.z); v.set(0, 0, 0).addScaledVector(x, bn[n]).addScaledVector(y, bn[n + 1]).addScaledVector(z, bn[n + 2]); M.push(v.x, v.y, v.z); C.push(...tone); }
+        for (const n of bi) I.push(o + n);
+      }
+    };
+    const V = (a, b2, d) => new T.Vector3(a, b2, d), nose = V(0, 0, 1);
+    wing(nose, V(-0.06, 0, -0.75), V(-0.68, 0.12, -0.75), 1); wing(nose, V(0.06, 0, -0.75), V(0.68, 0.12, -0.75), 1); wing(nose, V(0, -0.05, -0.72), V(0, -0.36, -0.7), 0);
+    const g = new T.BufferGeometry(); g.setIndex(I); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(M, 3)); g.setAttribute("color", new T.Float32BufferAttribute(C, 3)); return g;
+  })();
+  const plane3 = new T.Mesh(paper, new T.MeshStandardMaterial({ vertexColors: true, emissive: "#6b5a44", emissiveIntensity: 0.4, side: T.DoubleSide, roughness: 0.72 })); plane3.visible = false; stones.add(plane3);
+  const chip = softBox(0.1), puff = Array.from({ length: 16 }, (_, i) => { const m = new T.Mesh(chip, new T.MeshStandardMaterial({ color: i % 4 ? "#c9a071" : "#7fa08f", roughness: 0.72 })); m.visible = false; stones.add(m); return m; });
   const OUT = [[0, 1.68, 0.6], [0, 1.75, 4.6], [-4.4, 3.4, 5.4], [-6.8, 4.4, -0.6], [-1, 6.2, -5.6], [6, 4.4, -2.6], [6.4, 0.6, 3.6], [1.6, -2.4, 4.6], [0, -2.9, 6.6], [1.6, -1.6, 9.6], [7, 1.4, 12.4], [15, 6.5, 13]], BACK = [[16, -3, 11], [9, -1.5, 12], [1, 0.4, 10.5], [-1.6, 1.4, 7.4], [0, 1.68, 4], [0, 1.68, 0.4]];
   const along = (P, t, v) => { const x = clamp(t) * (P.length - 1), i = Math.min(P.length - 2, Math.floor(x)), f = x - i, a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)], g = (k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * f + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * f * f + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * f * f * f); return v.set(g(0), g(1), g(2)); };
   const pa = new T.Vector3(), pb = new T.Vector3(), pc = new T.Vector3();
@@ -152,7 +167,7 @@ function start() {
       along(P, t, pa); along(P, t + 0.012, pb); along(P, t + 0.05, pc); plane3.position.copy(pa); plane3.up.set(0, 1, 0); plane3.lookAt(stones.localToWorld(pb.clone()));
       const side = (pb.x - pa.x) * (pc.z - pb.z) - (pb.z - pa.z) * (pc.x - pb.x); plane3.rotateZ(clamp(side * 9, -0.9, 0.9)); plane3.scale.setScalar(small * smooth(t * 16) * (P === BACK ? smooth((1 - t) * 9) : 1));
     }
-    puff.forEach((m, i) => { const q = t - (i + 2) * 0.0105, show = q > 0.02 && q < 0.985 && t < 1.17; m.visible = show; if (show) { along(P, q, m.position); m.quaternion.copy(stones.quaternion).invert(); m.material.opacity = 0.6 * (1 - i / 16); } });
+    puff.forEach((m, i) => { const q = t - (i + 2) * 0.0105, show = q > 0.02 && q < 0.985 && t < 1.17; m.visible = show; if (show) { along(P, q, m.position); m.rotation.set(t * 30 + i, t * 22 + i * 2, 0); m.scale.setScalar(0.13 * (1 - i / 17)); } });
   };
 
   // the finished work hangs in the stone window
