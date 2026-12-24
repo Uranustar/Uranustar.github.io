@@ -15,21 +15,21 @@
 <meta property="og:image" content="https://uranustar.github.io/studio/share.jpg">
 <meta property="og:locale" content="he_IL">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;700&family=Heebo:wght@300;400;500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;700&display=swap">
 <style>
 /* The page starts at night in deep petrol, with one lit door, and ends in the morning. The house is bottle green, the roof is clay. One 3D scene; the words float over it. Until the scene is ready every act is a night act, so the words can be read without it. */
-:root,:root[data-theme]{color-scheme:light;--ink:#10362c;--text:#10362c;--soft:#1f463b;--halo:255 236 212;--stone:#fff1de;--lamp:#ffc774;--clay:#c4501a}
-.act{--text:#fff1de;--soft:#f3dfc8;--halo:5 24 32}.three .act:not(.night){--text:#10362c;--soft:#1f463b;--halo:255 238 216}
-*{box-sizing:border-box;min-width:0}
+:root,:root[data-theme]{color-scheme:light;--ink:#0b2f26;--text:#0b2f26;--soft:#173f34;--halo:255 236 212;--stone:#fff1de;--lamp:#ffc774;--clay:#b0430f}
+.act{--text:#fff1de;--soft:#f3dfc8;--halo:5 24 32}.three .act:not(.night){--text:#0b2f26;--soft:#173f34;--halo:255 238 216}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{overflow-x:clip}
-body{margin:0;background:radial-gradient(90% 80% at 30% 60%,#14535f,#05202a 80%) fixed;color:var(--text);font:300 18px/1.75 Heebo,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Frank Ruhl Libre",David,serif;font-weight:300;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(58px,8.4vw,136px)}h2{font-size:clamp(44px,5.4vw,84px)}h3{font-size:30px}
+body{margin:0;background:radial-gradient(90% 80% at 30% 60%,#14535f,#05202a 80%) fixed;color:var(--text);font:400 18px/1.75 "IBM Plex Sans Hebrew",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Hebrew",Arial,sans-serif;font-weight:300;line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,7.6vw,124px);font-weight:200}h2{font-size:clamp(40px,4.7vw,74px)}.three body{background:#031820}h3{font-size:30px}
 p{margin:0;text-wrap:pretty}a{color:inherit}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+#sky{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;display:block}
 main,header,footer{position:relative;z-index:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 30px;border:0;border-radius:99px;background:var(--ink);color:#fff1de;font:500 18px Heebo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .4s,box-shadow .6s}
-.btn:hover{background:#1c5646;box-shadow:0 14px 40px -12px rgb(16 54 44/.6)}.btn.line{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px currentColor}.btn.line:hover{background:rgb(255 255 255/.3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 30px;border:0;border-radius:99px;background:var(--ink);color:#fff1de;font:500 18px "IBM Plex Sans Hebrew",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .4s,box-shadow .6s}
+.btn:hover{background:#164a3c;box-shadow:0 14px 40px -12px rgb(16 54 44/.6)}.btn.line{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px currentColor}.btn.line:hover{background:rgb(255 255 255/.3)}
 :focus-visible{outline:2.5px solid currentColor;outline-offset:5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -39,9 +39,9 @@ main,header,footer{position:relative;z-index:1}
 
 <style>
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,18px);pointer-events:none}.top>*{pointer-events:auto}
-.top{--text:#fff1de}.three:not(.dark) .top{--text:#10362c}.logo,.top .btn{transition:color .6s,background .4s}.logo{display:block;color:var(--text);text-decoration:none;padding:6px 0}.logo svg{display:block;height:34px;width:auto;overflow:visible}.logo path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.logo .win{fill:var(--lamp);stroke:none;filter:drop-shadow(0 0 5px var(--lamp))}.three:not(.dark) .logo .win{fill:#e2621f;filter:none}
-.top .btn{min-height:46px;font-size:16px;padding:6px 24px;backdrop-filter:blur(8px)}
-#rail{position:fixed;z-index:4;inset-inline-end:max(1.6vw,8px);top:50%;transform:translateY(-50%);width:2px;height:26vh;background:rgb(120 50 20/.25);border-radius:9px}#rail i{position:absolute;inset:0 0 auto;height:100%;transform-origin:0 0;transform:scaleY(0);background:#d5571b;border-radius:9px}
+.top{--text:#fff1de}.three:not(.dark) .top{--text:#0b2f26}.logo,.top .btn{transition:color .6s,background .4s}.logo{display:block;color:var(--text);text-decoration:none;padding:6px 0}.logo svg{display:block;height:34px;width:auto;overflow:visible}.logo path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.logo .win{fill:var(--lamp);stroke:none;filter:drop-shadow(0 0 5px var(--lamp))}.three:not(.dark) .logo .win{fill:#e2621f;filter:none}
+.top .btn{min-height:46px;font-size:16px;padding:6px 24px}
+#rail{position:fixed;z-index:4;inset-inline-end:max(1.6vw,8px);top:50%;transform:translateY(-50%);width:2px;height:26vh;background:rgb(190 120 70/.22);border-radius:9px}#rail i{position:absolute;inset:0 0 auto;height:100%;transform-origin:0 0;transform:scaleY(0);background:#d5571b;border-radius:9px}
 @media(max-width:700px){#rail{display:none}}
 </style>
 <header class="top">
@@ -52,12 +52,12 @@ main,header,footer{position:relative;z-index:1}
 
 <style>
 /* every act is a tall stretch of scroll; its words stay in the middle while the stones move */
-.act{overflow-x:clip;min-height:170svh;padding:0 max(6vw,20px);pointer-events:none}.act>div{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;width:min(46%,620px);opacity:var(--o,1);transform:translateY(var(--y,0px))}
+.act{overflow-x:clip;min-height:170svh;padding:0 max(6vw,20px);pointer-events:none}.act>div{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;width:min(46%,620px);will-change:opacity}
 .act>div{isolation:isolate}.act>div::before{content:"";position:absolute;z-index:-1;inset:8% -14% 8% -22%;background:radial-gradient(closest-side,rgb(var(--halo)/.66),transparent)}
 .act a,.act button,.act input,.act label{pointer-events:auto}.act.off *{pointer-events:none}.act p{font-size:20px;max-width:27em;color:var(--soft)}.act{color:var(--text)}
 #home{min-height:150svh}#home>div{gap:16px}#home .what{font-size:clamp(21px,2vw,27px);font-weight:500;color:var(--text)}.hint{display:flex;gap:14px;align-items:center;font-size:17px!important}.hint::before{content:"";width:1px;height:56px;background:linear-gradient(transparent,var(--lamp));animation:fall 2.6s ease-in-out infinite;transform-origin:top}@keyframes fall{0%{transform:scaleY(0)}60%,100%{transform:scaleY(1);opacity:0}}
 #flow{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:21px}#flow li{display:flex;gap:18px;align-items:center;opacity:.55;transition:opacity .6s}#flow li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--stone);transition:.6s}#flow li.on{opacity:1}#flow li.on::before{background:var(--lamp);box-shadow:0 0 22px 3px var(--lamp)}
-#name{width:min(100%,460px);min-height:72px;padding:4px 2px;border:0;border-bottom:2px solid currentColor;background:transparent;color:var(--text);font:300 38px "Frank Ruhl Libre",David,serif;caret-color:var(--lamp)}#name::placeholder{color:rgb(255 241 222/.72)}#name:focus{outline:0;border-color:var(--lamp);box-shadow:0 2px 0 var(--lamp)}
+#name{width:min(100%,460px);min-height:72px;padding:4px 2px;border:0;border-bottom:2px solid currentColor;background:transparent;color:var(--text);font:300 38px "IBM Plex Sans Hebrew",Arial,sans-serif;caret-color:var(--lamp)}#name::placeholder{color:rgb(255 241 222/.72)}#name:focus{outline:0;border-color:var(--lamp);box-shadow:0 2px 0 var(--lamp)}
 .small{font-size:16px!important}
 @media(max-width:900px){.act>div::before{inset:46% -8% 0}.act>div{width:100%;justify-content:flex-end;padding-bottom:max(7svh,40px);gap:16px}.act p{font-size:18px}#flow{font-size:18px;gap:9px}h1{font-size:clamp(52px,15vw,96px)}h2{font-size:clamp(38px,10vw,64px)}}
 </style>
@@ -65,7 +65,7 @@ main,header,footer{position:relative;z-index:1}
 <section class="act night" id="home" data-s="house"><div>
   <h1>אתר שמרגיש בית.</h1>
   <p class="what">אתרים ומערכות לעסקים ולעמותות.</p>
-  <p>יפה מבחוץ. ומאחור, אבן אחרי אבן, ראש שעובד.</p>
+  <p id="forwhom">יפה מבחוץ. ומאחור, אבן אחרי אבן, ראש שעובד.</p>
   <p class="hint">לגלול פנימה</p>
 </div></section>
 
@@ -84,6 +84,7 @@ main,header,footer{position:relative;z-index:1}
   <label for="name">איך קוראים לעסק או לעמותה? האבנים כבר יסתדרו</label>
   <input id="name" maxlength="18" autocomplete="organization" placeholder="כותבים כאן">
   <p class="small">אפשר גם לגעת באבנים. הן מגיבות.</p>
+  <button class="btn line" id="gift" type="button" hidden>להעתיק קישור לבית עם השם הזה</button>
 </div></section>
 
 <section class="act" data-s="page"><div><h2>דף נחיתה</h2><p>דף אחד עם מטרה אחת: שיבינו מהר מה מציעים, ויפנו. להשקה, לקורס או לשירות חדש.</p></div></section>
@@ -99,7 +100,7 @@ main,header,footer{position:relative;z-index:1}
   <a class="btn" href="https://shiran-site.vercel.app">להיכנס לאתר</a>
 </div></section>
 
-<style>#how{min-height:210svh}#how ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}#how li b{display:block;font:300 30px/1.2 "Frank Ruhl Libre",David,serif}#how li{color:var(--soft);max-width:28em;line-height:1.55}@media(max-width:900px){#how ol{gap:8px}#how li{font-size:16px;line-height:1.4}#how li b{font-size:23px}}</style>
+<style>#how{min-height:210svh}#how ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}#how li b{display:block;font:300 30px/1.2 "IBM Plex Sans Hebrew",Arial,sans-serif}#how li{color:var(--soft);max-width:28em;line-height:1.55}@media(max-width:900px){#how ol{gap:8px}#how li{font-size:16px;line-height:1.4}#how li b{font-size:23px}}</style>
 <section class="act" id="how" data-s="stairs"><div>
   <h2>ארבע מדרגות</h2>
   <ol><li><b>מדברים</b>מה אתם עושים, ומה יקרה אחרי שפונים אליכם.</li><li><b>מקבלים הצעה</b>מה נבנה, מה לא, כמה ומתי. הכול כתוב.</li><li><b>מנסים תוך כדי</b>בכל שלב יש קישור שאפשר ללחוץ עליו ולהגיד מה לשנות.</li><li><b>פותחים את הדלת</b>האתר בכתובת שלכם, עם הסבר איך מעדכנים לבד.</li></ol>
@@ -114,9 +115,9 @@ main,header,footer{position:relative;z-index:1}
 
 <style>
 #talk{min-height:170svh}#talk>div{gap:20px}.mail{display:flex;flex-wrap:wrap;gap:12px}
-#faq{padding:clamp(60px,8vw,110px) max(6vw,20px);background:#10362c;color:#fff1de;position:relative}#faq>div{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 60px}
-#faq details{border-top:1px solid rgb(243 231 211/.25)}#faq details:last-child{border-bottom:1px solid rgb(243 231 211/.25)}#faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;cursor:pointer;list-style:none;padding:20px 0;font:300 25px/1.3 "Frank Ruhl Libre",David,serif}#faq summary::-webkit-details-marker{display:none}#faq summary::after{content:"";flex:none;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--stone);transition:.5s}#faq [open] summary::after{background:var(--lamp);box-shadow:0 0 18px 2px var(--lamp)}#faq details p{padding:0 0 24px;max-width:36em;color:#f3dfc6}
-footer{background:#10362c;color:#fff1de;padding:22px max(6vw,20px)}footer div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}footer a{display:inline-block;padding:10px 0}footer nav{display:flex;gap:26px}
+#faq{padding:clamp(60px,8vw,110px) max(6vw,20px);background:#0b2f26;color:#fff1de;position:relative}#faq>div{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 60px}
+#faq details{border-top:1px solid rgb(243 231 211/.25)}#faq details:last-child{border-bottom:1px solid rgb(243 231 211/.25)}#faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;cursor:pointer;list-style:none;padding:20px 0;font:300 25px/1.3 "IBM Plex Sans Hebrew",Arial,sans-serif}#faq summary::-webkit-details-marker{display:none}#faq summary::after{content:"";flex:none;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--stone);transition:.5s}#faq [open] summary::after{background:var(--lamp);box-shadow:0 0 18px 2px var(--lamp)}#faq details p{padding:0 0 24px;max-width:36em;color:#f3dfc6}
+footer{background:#0b2f26;color:#fff1de;padding:22px max(6vw,20px)}footer div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}footer a{display:inline-block;padding:10px 0}footer nav{display:flex;gap:26px}
 @media(max-width:800px){#faq>div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="act" id="talk" data-s="home"><div>
@@ -140,11 +141,15 @@ footer{background:#10362c;color:#fff1de;padding:22px max(6vw,20px)}footer div{ma
 // the words work without the 3D scene too: the mail knows the name that was written
 {
 const $=i=>document.getElementById(i),n=$('name');
-const say=()=>{const v=n.value.trim();$('ask').textContent=v?`נבנה בית בשביל ${v}?`:'מה נבנה לכם?';$('mail').href='mailto:michalweb216@gmail.com?subject='+encodeURIComponent(v?`אתר: ${v}`:'רוצים אתר')+'&body='+encodeURIComponent(`היי Michal,\n\nהשם: ${v}\nמה אנחנו עושים: \nמה חשוב שיהיה באתר: \n`)};
+const say=()=>{const v=n.value.trim();$('gift').hidden=!v;$('ask').textContent=v?`נבנה בית בשביל ${v}?`:'מה נבנה לכם?';$('mail').href='mailto:michalweb216@gmail.com?subject='+encodeURIComponent(v?`אתר: ${v}`:'רוצים אתר')+'&body='+encodeURIComponent(`היי Michal,\n\nהשם: ${v}\nמה אנחנו עושים: \nמה חשוב שיהיה באתר: \n`)};
+// a personal link: whoever opens it finds their name on the house. It stays after the #, so it is never sent to a server
+try{const g=decodeURIComponent((location.hash.match(/^#for=(.+)/)||[])[1]||'').replace(/\s+/g,' ').trim().slice(0,18);if(g){n.value=g;document.documentElement.dataset.for=g;$('forwhom').textContent=`הבית הזה נבנה בשביל ${g}.`}}catch{}
 n.addEventListener('input',say);say();
+const copy=async(b,text,back)=>{try{await navigator.clipboard.writeText(text);b.textContent='הועתק'}catch{b.textContent='ההעתקה לא הצליחה'}setTimeout(()=>b.textContent=back,2500)};
+$('gift').addEventListener('click',e=>copy(e.target,location.origin+location.pathname+'#for='+encodeURIComponent(n.value.trim()),'להעתיק קישור לבית עם השם הזה'));
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('michalweb216@gmail.com');e.target.textContent='הועתק'}catch{e.target.textContent='אפשר לסמן ולהעתיק'}setTimeout(()=>e.target.textContent='להעתיק את הכתובת',2500)});
 }
 </script>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=3"></script>
 </body>
 </html>
