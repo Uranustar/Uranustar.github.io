@@ -1,5 +1,5 @@
 import * as T from "./lib/three-small-0.188.min.js";
-import * as S from "./shapes.js?v=5";
+import * as S from "./shapes.js?v=8";
 
 const $ = (i) => document.getElementById(i), canvas = $("sky"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = (v) => ((v = clamp(v)), v * v * v * (v * (6 * v - 15) + 10)), mix = (a, b, t) => a + (b - a) * t;
@@ -8,16 +8,16 @@ const acts = [...document.querySelectorAll(".act")];
 // how the camera stands in every act: distance, height, turn of the stones, sway, colours of the night, lamplight inside
 const VIEW = {
   house: { d: 26, y: 1.6, r: -0.55, sway: 0.12, sky: "#0e4a57", far: "#020d13", low: "#07303a", lamp: 16, day: 0 },
-  boom: { d: 10, y: 0.2, r: -0.15, sway: 0.1, sky: "#54240c", far: "#040f13", low: "#160902", lamp: 15, day: 0 },
-  rings: { d: 18.5, y: 0.6, r: 0.4, sway: 0.5, sky: "#452209", far: "#040f13", low: "#110802", lamp: 14, day: 0 },
+  boom: { d: 10, y: 0.2, r: -0.15, sway: 0.1, sky: "#1f4249", far: "#030f14", low: "#08212a", lamp: 1, day: 0 },
+  rings: { d: 18.5, y: 0.6, r: 0.4, sway: 0.5, sky: "#1a3b42", far: "#030f14", low: "#071c23", lamp: 7, day: 0 },
   name: { d: 18, y: 0, r: 0, sway: 0.07, sky: "#14606b", far: "#031c25", low: "#1b827c", lamp: 12, day: 0.22 },
-  portal: { d: 17.5, y: 0, r: 0.16, sway: 0.07, sky: "#f8d0a0", far: "#3ba89f", low: "#ec8c48", lamp: 9, day: 0.82 },
-  site: { d: 19, y: 0.3, r: 0.1, sway: 0.14, sky: "#fbd8ae", far: "#74c1b0", low: "#e98845", lamp: 12, day: 0.92 },
-  dash: { d: 19.5, y: 2.4, r: 0.5, sway: 0.12, sky: "#fbdcb6", far: "#c9d1ae", low: "#e68643", lamp: 12, day: 1 },
-  net: { d: 18.5, y: 0, r: 0, sway: 0.5, sky: "#fbcf9e", far: "#a9cdb6", low: "#e08a4a", lamp: 16, day: 1 },
-  stairs: { d: 19.5, y: 1.8, r: 0.45, sway: 0.1, sky: "#fbd2a1", far: "#efb981", low: "#df8848", lamp: 14, day: 1 },
-  key: { d: 17, y: 0, r: -0.12, sway: 0.09, sky: "#fbdcb5", far: "#c6d6ba", low: "#e99c63", lamp: 12, day: 1 },
-  home: { d: 27, y: 1.8, r: 0.5, sway: 0.12, sky: "#fff1dc", far: "#fad09b", low: "#f3a862", lamp: 60, day: 1 },
+  portal: { d: 17.5, y: 0, r: 0.16, sway: 0.07, sky: "#f3e3c8", far: "#3ba89f", low: "#dcb98c", lamp: 9, day: 0.82 },
+  site: { d: 19, y: 0.3, r: 0.1, sway: 0.14, sky: "#f5e8d2", far: "#74c1b0", low: "#dcc09a", lamp: 12, day: 0.92 },
+  dash: { d: 19.5, y: 2.4, r: 0.5, sway: 0.12, sky: "#f6ead6", far: "#a5cdbb", low: "#d9bf9b", lamp: 12, day: 1 },
+  net: { d: 18.5, y: 0, r: 0, sway: 0.5, sky: "#f5e6cf", far: "#93c6b6", low: "#d6b78f", lamp: 16, day: 1 },
+  stairs: { d: 19.5, y: 1.8, r: 0.45, sway: 0.1, sky: "#f5e5cc", far: "#bdd2bd", low: "#d4b088", lamp: 14, day: 1 },
+  key: { d: 17, y: 0, r: -0.12, sway: 0.09, sky: "#f6e9d5", far: "#aacdbd", low: "#d9b994", lamp: 12, day: 1 },
+  home: { d: 27, y: 1.8, r: 0.5, sway: 0.12, sky: "#fdf5e8", far: "#efe0c6", low: "#dfc19a", lamp: 60, day: 1 },
 };
 const BROAD = new Set(["rings", "site", "dash", "portal", "stairs"]); // these need a step back on a phone
 for (const v of Object.values(VIEW)) { v.sky = new T.Color(v.sky); v.far = new T.Color(v.far); v.low = new T.Color(v.low); }
@@ -91,7 +91,7 @@ function start() {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>
       attribute vec4 aA,aB,aR; attribute vec2 aK; uniform float uE,uT,uP,uWt,uSp,uCalm,uLit,uHm; uniform vec3 uM,uW,uS; varying vec4 vF; varying float vHot,vLit;
-      vec4 kind(float k,float r){return k<.5?vec4(mix(vec3(.005,.050,.036),vec3(.016,.108,.076),r),0.):k<1.5?vec4(mix(vec3(.50,.085,.014),vec3(.72,.155,.024),r),0.):k<2.5?vec4(.95,.55,.2,1.):vec4(mix(vec3(.62,.42,.25),vec3(.86,.66,.43),r),0.);}
+      vec4 kind(float k,float r){return k<.5?vec4(mix(vec3(.005,.050,.036),vec3(.016,.108,.076),r),0.):k<1.5?vec4(mix(vec3(.50,.085,.014),vec3(.72,.155,.024),r),0.):k<2.5?vec4(mix(vec3(.72,.33,.085),vec3(.95,.56,.20),r),1.):k<3.5?vec4(mix(vec3(.62,.42,.25),vec3(.86,.66,.43),r),0.):vec4(mix(vec3(.70,.17,.03),vec3(.90,.27,.05),r),.8);}
       mat3 turn(vec3 a,float t){a=normalize(a);float s=sin(t),c=cos(t),o=1.-c;return mat3(o*a.x*a.x+c,o*a.x*a.y+a.z*s,o*a.z*a.x-a.y*s,o*a.x*a.y-a.z*s,o*a.y*a.y+c,o*a.y*a.z+a.x*s,o*a.z*a.x+a.y*s,o*a.y*a.z-a.x*s,o*a.z*a.z+c);}`)
       .replace("#include <beginnormal_vertex>", `
       float e=clamp(uE*1.5-aR.x*.5,0.,1.); e=e*e*(3.-2.*e); float mid=sin(e*3.14159);
@@ -109,7 +109,7 @@ function start() {
       .replace("#include <begin_vertex>", "vec3 transformed=rot*position*s+p;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec4 vF; varying float vHot,vLit; uniform float uL;")
       .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=vF.rgb*mix(1.,mix(.16,1.,vLit),vF.a);")
-      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=vec3(1.,.58,.2)*(vF.a*uL*.4*vLit+vHot*.45);");
+      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=vF.rgb*vec3(1.05,.98,.9)*(vF.a*uL*.52*vLit)+vec3(1.,.58,.2)*(vHot*.45);");
   };
   const mesh = new T.Mesh(geo, mat); mesh.frustumCulled = false; stones.add(mesh);
 
@@ -127,7 +127,9 @@ function start() {
   const spark = spr(1.9), core = spr(9), sparkLight = new T.PointLight("#ffdc94", 0, 0, 2); stones.add(sparkLight);
 
   // a quiet halo in front of every window and the door
-  const halos = [[-2.31, -1.47, 3.5, 3.6], [2.31, -1.47, 3.5, 3.6], [0, 1.68, 3.3, 2.7], [0, -2.6, 3.4, 4.4], [4.2, -1.47, 1.26, 3], [4.2, -1.47, -1.26, 3]].map(([x, y, z, k]) => { const h = spr(k); h.position.set(x, y, z); h.material.color.set("#ff9a3c"); return h; });
+  const veil = document.createElement("canvas"); veil.width = veil.height = 128; { const g = veil.getContext("2d"), q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, "rgba(255,190,110,.3)"); q.addColorStop(0.45, "rgba(255,180,96,.2)"); q.addColorStop(1, "rgba(255,170,80,0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }
+  const soft = new T.CanvasTexture(veil);
+  const halos = [[-2.31, -1.47, 3.5, 3.6], [2.31, -1.47, 3.5, 3.6], [0, 1.68, 3.3, 2.7], [0, -2.6, 3.4, 4.4], [4.2, -1.47, 1.26, 3], [4.2, -1.47, -1.26, 3]].map(([x, y, z, k]) => { const h = spr(k); h.material.map = soft; h.position.set(x, y, z); h.material.color.set("#ff9a3c"); return h; });
 
   // the finished work hangs in the stone window
   const shot = new T.TextureLoader().load("work.jpg", (t) => gl.initTexture(t)); shot.colorSpace = T.SRGBColorSpace; shot.anisotropy = 8;
@@ -198,7 +200,8 @@ function start() {
     const inner = (a === "house" ? 0 : a === "boom" ? 1 : a === "rings" ? 1 - k : 0) + (b === "boom" ? k : 0);
     look.d = mix(look.d, g("d"), now < 0.15 && seen < 1 ? s * 0.22 : s); look.y = mix(look.y, g("y"), s); look.r = mix(look.r, g("r") + Math.sin(time * 0.35) * g("sway") * u.uCalm.value + (over ? ptr.x * 0.16 : 0), s * 0.6); look.lamp = mix(look.lamp, g("lamp"), s); look.day = mix(look.day, g("day"), s);
     const day = look.day, home = (a === "house" || a === "home" ? 1 - k : 0) + (b === "home" || b === "house" ? k : 0);
-    u.uHm.value = a === "house" ? 1 - k : 0; moon.color.copy(cool).lerp(warm, day); moon.intensity = 1.35 + 1.15 * day; pool.material.opacity = Math.min(1, home) ** 2 * (1 - day) * 0.34 * u.uLit.value; pool.visible = pool.material.opacity > 0.01; rim.intensity = 0.9 + 0.3 * day; fill.intensity = 0.42 + 1.25 * day; shade.material.opacity = Math.min(1, home) ** 3 * day; shade.visible = home > 0.02;
+    const inside0 = a === "house" ? k : a === "boom" ? 1 - k : 0;
+    u.uHm.value = a === "house" ? 1 - k : 0; moon.color.copy(cool).lerp(warm, Math.max(day, inside0)); moon.intensity = 1.35 + 1.15 * day; pool.material.opacity = Math.min(1, home) ** 2 * (1 - day) * 0.34 * u.uLit.value; pool.visible = pool.material.opacity > 0.01; rim.intensity = 0.9 + 0.3 * day; fill.intensity = 0.42 + 1.25 * day; shade.material.opacity = Math.min(1, home) ** 3 * day; shade.visible = home > 0.02;
     document.documentElement.classList.toggle("dark", day < 0.5);
     look.sky.lerp(q2.copy(va.sky).lerp(vb.sky, k), s); look.far.lerp(q2.copy(va.far).lerp(vb.far, k), s); look.low.lerp(q2.copy(va.low).lerp(vb.low, k), s); { const w = back.material.uniforms; w.l.value.copy(look.low); w.st.value = clamp(1 - look.day * 3.2) * (1 - inner); w.t.value = time; } back.material.uniforms.a.value.copy(look.sky); back.material.uniforms.b.value.copy(look.far);
     // through the open front, close to the stones and out on the other side
@@ -210,10 +213,10 @@ function start() {
     if (over) hit(); power = mix(power, over && !still ? 1 : 0, 1 - Math.exp(-dt * 4)); if (cur.x > 50) cur.copy(want); cur.lerp(want, 1 - Math.exp(-dt * 9)); u.uM.value.copy(cur); u.uP.value = power * (1 - 0.7 * inside); u.uWt.value += dt;
     // lamp, spark
     const ring = (a === "rings" ? 1 - k : 0) + (b === "rings" && a !== "rings" ? k : 0), nets = (a === "net" ? 1 - k : 0) + (b === "net" && a !== "net" ? k : 0);
-    lamp.intensity = look.lamp * (0.94 + 0.06 * Math.sin(time * 2.1)); lamp.position.set(0, -Math.min(1, home), 0); u.uL.value = 0.35 + 0.65 * Math.max(a === "house" ? 1 - k : 0, b === "home" ? k : 0, a === "home" ? 1 : 0, ring * 0.6) + 0.55 * (1 - day) + 0.95 * inside;
-    core.material.opacity = 0.04 + 0.26 * ring + 0.5 * inside + 0.12 * (a === "home" || b === "home" ? k : 0); core.scale.setScalar(6 + ring * 2 + inside * 4);
+    lamp.intensity = look.lamp * (0.94 + 0.06 * Math.sin(time * 2.1)); lamp.position.set(0, -Math.min(1, home), 0); u.uL.value = 0.35 + 0.65 * Math.max(a === "house" ? 1 - k : 0, b === "home" ? k : 0, a === "home" ? 1 : 0, ring * 0.6) + 0.3 * (1 - day) + 0.5 * inside;
+    core.material.opacity = 0.04 + 0.26 * ring + 0.13 * inside + 0.12 * (a === "home" || b === "home" ? k : 0); core.scale.setScalar(6 + ring * 2 + inside * 7);
     const ang = time * 0.9, q3 = u.uS.value; if (nets > ring) { const w = (time * 0.45) % 1, n = Math.floor(time * 0.45) % 6, P = [[-3.9, 2.1, 0.6], [3.7, 2.4, -0.7], [-3.3, -2.5, -0.8], [3.8, -2, 1], [0.4, 3.7, -1], [-0.5, -3.8, 0.8]][n]; q3.set(P[0] * w, P[1] * w, P[2] * w); } else { const z = Math.sin(ang) * 4.8; q3.set(Math.cos(ang) * 4.8, -z * 0.479, z * 0.877); const x = q3.x; q3.x = x * 0.98 - q3.y * 0.2; q3.y = x * 0.2 + q3.y * 0.98; }
-    const hl = (a === "house" ? (1 - k) ** 2 : 0) * (1 - day) * u.uLit.value ** 2 * 0.34; for (const h of halos) { h.material.opacity = hl; h.visible = hl > 0.01; }
+    const hl = (a === "house" ? (1 - k) ** 2 : 0) * (1 - day) * u.uLit.value ** 2 * 0.55; for (const h of halos) { h.material.opacity = hl; h.visible = hl > 0.01; }
     const sp = Math.max(ring, nets); u.uSp.value = sp; spark.position.copy(q3); spark.material.opacity = sp; sparkLight.position.copy(q3); sparkLight.intensity = sp * 12;
     const step = ring > 0.35 ? Math.floor(((ang / 6.283) * 4) % 4) : -1; flow.forEach((l, j) => l.classList.toggle("on", j === step));
     const show = (a === "portal" ? 1 - smooth(e * 2.2) : 0) + (b === "portal" && a !== "portal" ? smooth((e - 0.6) * 2.5) : 0); pic.material.opacity = show; pic.visible = show > 0.01;
