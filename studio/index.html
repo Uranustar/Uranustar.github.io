@@ -46,7 +46,7 @@ main,header,footer{position:relative;z-index:1}
 </style>
 <header class="top">
   <a class="logo" href="#home" aria-label="Michal, לראש הדף"><svg viewBox="0 0 172 46" aria-hidden="true"><path d="M3 43V20L17 6l14 14L45 6l14 14v23"/><path class="win" d="M27 30h8v13h-8z"/><path d="M74 24v19M74 13v.2M101 27a9.5 9.5 0 1 0 0 13M113 6v37M113 33q1-9 9-9t8 9v10M161 33a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0zM161 24v19M170 6v37"/></svg></a>
-  <a class="btn line" href="#talk">בואו נדבר</a>
+  <a class="btn line" href="#write">בואו נדבר</a>
 </header>
 <div id="rail" aria-hidden="true"><i></i></div>
 
@@ -134,7 +134,35 @@ footer{background:#0b2f26;color:#fff1de;padding:22px max(6vw,20px)}footer div{ma
 <section class="act" id="talk" data-s="home"><div>
   <h2 id="ask">מה נבנה לכם?</h2>
   <p>גם דף אחד קטן זו התחלה מצוינת. מספיק לכתוב מה אתם עושים ומה חסר, ואת השאר נגלה בשיחה.</p>
-  <div class="mail"><a class="btn" id="mail" href="mailto:michalweb216@gmail.com"><bdi dir="ltr">michalweb216@gmail.com</bdi></a><button class="btn line" id="copy" type="button">להעתיק את הכתובת</button></div>
+  <a class="btn" href="#write">כותבים לי</a>
+</div></section>
+<style>
+#write{position:relative;background:#0b2f26;color:#fff1de;padding:clamp(70px,9vw,130px) max(6vw,20px) clamp(20px,3vw,40px);scroll-margin-top:0}#write>div{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 60px}#write .side{display:grid;gap:20px;align-content:start}#write .side p{color:#f3dfc6;max-width:22em}
+#form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}#form .full{grid-column:1/-1}#form label{display:grid;gap:4px;font-weight:500}#form small{font-size:16px;font-weight:400;color:#dccbb1}
+#form input,#form textarea{width:100%;padding:10px 2px;border:0;border-bottom:1.5px solid rgb(255 241 222/.55);border-radius:0;background:transparent;color:#fff1de;font:400 20px/1.5 "IBM Plex Sans Hebrew",Arial,sans-serif;caret-color:var(--lamp)}#form textarea{min-height:128px;resize:vertical}#form input:focus,#form textarea:focus{outline:0;border-color:var(--lamp);box-shadow:0 1.5px 0 var(--lamp)}#form [aria-invalid=true]{border-color:#ffab7a}#form [dir=ltr]{text-align:right}
+#form .err{color:#ffc09a;font-size:16px;font-weight:400}#form .btn{background:var(--lamp);color:#0b2f26;min-width:170px}#form .btn:hover{background:#ffd9a0}#form .btn:disabled{opacity:.7;cursor:progress}#form .end{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}#form .end p{flex:1 1 260px;font-size:16px;line-height:1.5;color:#dccbb1}
+#form .trap{position:absolute;inset-inline-start:-9999px;height:1px;overflow:hidden}#formSays:empty{display:none}#formSays{font-size:18px;color:#ffc09a}#sent h3{font-size:clamp(30px,3.4vw,46px);margin-bottom:14px}#sent:focus{outline:0}
+.mail{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:17px}.mail a{padding:8px 0}.mail button{min-height:44px;padding:4px 0;border:0;background:none;color:var(--lamp);font:500 16px "IBM Plex Sans Hebrew",Arial,sans-serif;cursor:pointer}
+@media(max-width:800px){#write>div{grid-template-columns:minmax(0,1fr)}#form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="write" aria-labelledby="writeT"><div>
+  <div class="side">
+    <h2 id="writeT">ספרו לי</h2>
+    <p>כמה מילים מספיקות. אני קוראת כל הודעה בעצמי.</p>
+    <div class="mail"><a id="mail" href="mailto:michalweb216@gmail.com"><bdi dir="ltr">michalweb216@gmail.com</bdi></a><button id="copy" type="button">להעתיק את הכתובת</button></div>
+  </div>
+  <div>
+    <form id="form" novalidate>
+      <label>איך קוראים לך?<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>מייל, כדי שאוכל לענות<input name="mail" type="email" dir="ltr" autocomplete="email" inputmode="email" maxlength="120" required></label>
+      <label class="full"><span>טלפון <small>(לא חובה)</small></span><input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="30"></label>
+      <label class="full">מה אתם עושים, ומה חסר?<textarea name="text" maxlength="3000" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>לא למלא<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="full" id="formSays" role="alert"></p>
+      <div class="full end"><button class="btn" type="submit">שליחה</button><p>הפרטים נשמרים בחשבון הגוגל שלי, ומשמשים רק כדי לחזור אליכם.</p></div>
+    </form>
+    <div id="sent" tabindex="-1" role="status" hidden><h3>ההודעה נשלחה.</h3><p>אחזור אליכם בהקדם. בדקות הקרובות אמור להגיע אליכם גם מייל אישור, ואם הוא לא שם, כדאי להציץ בספאם.</p></div>
+  </div>
 </div></section>
 <section id="faq"><div>
   <h2>לפני שכותבים</h2>
@@ -156,7 +184,7 @@ footer{background:#0b2f26;color:#fff1de;padding:22px max(6vw,20px)}footer div{ma
 // the words work without the 3D scene too: the mail knows the name that was written
 {
 const $=i=>document.getElementById(i),n=$('name');
-const say=()=>{const v=n.value.trim();$('gift').hidden=!v;$('ask').textContent=v?`נבנה בית בשביל ${v}?`:'מה נבנה לכם?';$('mail').href='mailto:michalweb216@gmail.com?subject='+encodeURIComponent(v?`אתר: ${v}`:'רוצים אתר')+'&body='+encodeURIComponent(`היי Michal,\n\nהשם: ${v}\nמה אנחנו עושים: \nמה חשוב שיהיה באתר: \n`)};
+const say=()=>{const v=n.value.trim();$('gift').hidden=!v;$('ask').textContent=v?`נבנה בית בשביל ${v}?`:'מה נבנה לכם?';$('mail').href='mailto:michalweb216@gmail.com?subject='+encodeURIComponent(v?`אתר: ${v}`:'רוצים אתר');const t=$('form').elements.text;if(!t.dataset.own)t.value=v?`${v}. `:''};
 // a personal link: whoever opens it finds their name on the house. It stays after the #, so it is never sent to a server
 try{const g=decodeURIComponent((location.hash.match(/^#for=(.+)/)||[])[1]||'').replace(/\s+/g,' ').trim().slice(0,18);if(g){n.value=g;document.documentElement.dataset.for=g;$('forwhom').textContent=`הבית הזה נבנה בשביל ${g}.`}}catch{}
 n.addEventListener('input',say);say();
@@ -165,9 +193,23 @@ const steps=['חדשה','בטיפול','טופלה'];
 $('desk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=(+b.dataset.n+1)%3,who=b.previousElementSibling.querySelector('b').textContent;b.dataset.n=k;b.textContent=steps[k];$('deskSays').textContent=k===2?`הפנייה של ${who} טופלה. מייל תודה היה יוצא עכשיו לבד.`:`הפנייה של ${who}: ${steps[k]}.`;dispatchEvent(new Event('desk'))});
 const copy=async(b,text,back)=>{try{await navigator.clipboard.writeText(text);b.textContent='הועתק'}catch{b.textContent='ההעתקה לא הצליחה'}setTimeout(()=>b.textContent=back,2500)};
 $('gift').addEventListener('click',e=>copy(e.target,location.origin+location.pathname+'#for='+encodeURIComponent(n.value.trim()),'להעתיק קישור לבית עם השם הזה'));
+// the form: Google keeps the message in a sheet and sends two mails. The code of that side is not here
+const FORM='';
+{
+const f=$('form'),el=f.elements,b=f.querySelector('[type=submit]'),born=Date.now();
+el.text.addEventListener('input',()=>el.text.dataset.own=1);
+const bad=(i,m)=>{let e=i.parentNode.querySelector('.err');if(m){if(!e){e=document.createElement('span');e.className='err';e.id='err-'+i.name;i.parentNode.append(e);i.setAttribute('aria-describedby',e.id)}e.textContent=m;i.setAttribute('aria-invalid','true')}else{e?.remove();i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')}return m};
+const test={name:v=>v?'':'חסר שם',mail:v=>/^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]{2,}$/.test(v)?'':v?'הכתובת לא נראית שלמה':'חסר מייל, כדי שאוכל לענות',text:v=>v?'':'חסרות כמה מילים על מה שצריך'};
+for(const k in test)el[k].addEventListener('input',()=>el[k].hasAttribute('aria-invalid')&&bad(el[k],test[k](el[k].value.trim())));
+f.addEventListener('submit',async e=>{e.preventDefault();const wrong=Object.keys(test).filter(k=>bad(el[k],test[k](el[k].value.trim())));if(wrong.length){el[wrong[0]].focus();return}
+const d=Object.fromEntries(new FormData(f)),say2=$('formSays');say2.textContent='';b.disabled=true;b.textContent='שולחת';
+try{if(Date.now()-born<2500)await new Promise(r=>setTimeout(r,1500));const r=await fetch(FORM,{method:'POST',body:JSON.stringify(d),signal:AbortSignal.timeout(30000)}),j=await r.json();if(!j.ok)throw j.why;f.hidden=true;$('sent').hidden=false;$('sent').focus()}
+catch{say2.innerHTML='ההודעה לא נשלחה. מה שכתבתם עדיין כאן, ואפשר לנסות שוב או <a>לשלוח אותה במייל</a>.';say2.querySelector('a').href='mailto:michalweb216@gmail.com?subject='+encodeURIComponent('פנייה מהאתר: '+d.name)+'&body='+encodeURIComponent(d.text+'\n\n'+d.name+'\n'+d.phone)}
+b.disabled=false;b.textContent='שליחה'});
+}
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('michalweb216@gmail.com');e.target.textContent='הועתק'}catch{e.target.textContent='אפשר לסמן ולהעתיק'}setTimeout(()=>e.target.textContent='להעתיק את הכתובת',2500)});
 }
 </script>
-<script type="module" src="main.js?v=9"></script>
+<script type="module" src="main.js?v=10"></script>
 </body>
 </html>

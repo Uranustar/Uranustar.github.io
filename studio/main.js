@@ -168,8 +168,8 @@ function start() {
   function hit() { cam.getWorldDirection(nrm); plane.setFromNormalAndCoplanarPoint(nrm, stones.position); ray.setFromCamera(ptr, cam); if (ray.ray.intersectPlane(plane, q)) want.copy(stones.worldToLocal(q.clone())).addScaledVector(nrm.clone().transformDirection(stones.matrixWorld.clone().invert()), -reach); }
 
   // ---- scroll: where we are between two acts ----
-  let mids = [], long = 1, was = [];
-  const measure = () => { const h = innerHeight; mids = acts.map((s) => s.offsetTop + (s.offsetHeight - h) / 2); long = Math.max(1, document.documentElement.scrollHeight - h); };
+  let mids = [], long = 1, floor = 1e9, was = [];
+  const measure = () => { const h = innerHeight; mids = acts.map((s) => s.offsetTop + (s.offsetHeight - h) / 2); long = Math.max(1, document.documentElement.scrollHeight - h); floor = $("write").offsetTop - 44; };
   measure(); addEventListener("resize", measure); new ResizeObserver(measure).observe(document.querySelector("main"));
   const place = () => {
     const y = scrollY; let i = 0; while (i < mids.length - 1 && mids[i + 1] <= y) i++;
@@ -202,7 +202,7 @@ function start() {
     const day = look.day, home = (a === "house" || a === "home" ? 1 - k : 0) + (b === "home" || b === "house" ? k : 0);
     const inside0 = a === "house" ? k : a === "boom" ? 1 - k : 0;
     u.uHm.value = a === "house" ? 1 - k : 0; moon.color.copy(cool).lerp(warm, Math.max(day, inside0)); moon.intensity = 1.35 + 1.15 * day; pool.material.opacity = Math.min(1, home) ** 2 * (1 - day) * 0.34 * u.uLit.value; pool.visible = pool.material.opacity > 0.01; rim.intensity = 0.9 + 0.3 * day; fill.intensity = 0.42 + 1.25 * day; shade.material.opacity = Math.min(1, home) ** 3 * day; shade.visible = home > 0.02;
-    document.documentElement.classList.toggle("dark", day < 0.5);
+    document.documentElement.classList.toggle("dark", day < 0.5 || scrollY > floor);
     look.sky.lerp(q2.copy(va.sky).lerp(vb.sky, k), s); look.far.lerp(q2.copy(va.far).lerp(vb.far, k), s); look.low.lerp(q2.copy(va.low).lerp(vb.low, k), s); { const w = back.material.uniforms; w.l.value.copy(look.low); w.st.value = clamp(1 - look.day * 3.2) * (1 - inner); w.t.value = time; } back.material.uniforms.a.value.copy(look.sky); back.material.uniforms.b.value.copy(look.far);
     // through the open front, close to the stones and out on the other side
     const inside = (a === "house" ? k : a === "boom" ? 1 - k : 0), far = look.d * (wide ? 1 : (innerHeight < 740 ? 1.1 : 1) * clamp(0.86 / cam.aspect, 1, 1.75) * (1 + 0.17 * mix(BROAD.has(a) ? 1 : 0, BROAD.has(b) ? 1 : 0, k)));
