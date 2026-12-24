@@ -194,7 +194,7 @@ $('desk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 const copy=async(b,text,back)=>{try{await navigator.clipboard.writeText(text);b.textContent='הועתק'}catch{b.textContent='ההעתקה לא הצליחה'}setTimeout(()=>b.textContent=back,2500)};
 $('gift').addEventListener('click',e=>copy(e.target,location.origin+location.pathname+'#for='+encodeURIComponent(n.value.trim()),'להעתיק קישור לבית עם השם הזה'));
 // the form: Google keeps the message in a sheet and sends two mails. The code of that side is not here
-const FORM='';
+const FORM='https://script.google.com/macros/s/AKfycbypv-91k5FuxWM5LgPVskxVeUgTTGO19HsmUpp3FtkGOY22gaf37uZQhiCaltwmpAdG/exec';
 {
 const f=$('form'),el=f.elements,b=f.querySelector('[type=submit]'),born=Date.now();
 el.text.addEventListener('input',()=>el.text.dataset.own=1);
