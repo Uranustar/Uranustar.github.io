@@ -130,7 +130,7 @@ function start() {
   const halos = [[-2.31, -1.47, 3.5, 3.6], [2.31, -1.47, 3.5, 3.6], [0, 1.68, 3.3, 2.7], [0, -2.6, 3.4, 4.4], [4.2, -1.47, 1.26, 3], [4.2, -1.47, -1.26, 3]].map(([x, y, z, k]) => { const h = spr(k); h.position.set(x, y, z); h.material.color.set("#ff9a3c"); return h; });
 
   // the finished work hangs in the stone window
-  const shot = new T.TextureLoader().load("work.jpg"); shot.colorSpace = T.SRGBColorSpace; shot.anisotropy = 8;
+  const shot = new T.TextureLoader().load("work.jpg", (t) => gl.initTexture(t)); shot.colorSpace = T.SRGBColorSpace; shot.anisotropy = 8;
   const pic = new T.Mesh(new T.PlaneGeometry(7.6, 4.22), new T.MeshBasicMaterial({ map: shot, transparent: true, opacity: 0, toneMapped: false })); stones.add(pic);
 
   // ---- picture quality follows what the device can do ----
@@ -226,6 +226,7 @@ function start() {
   }
   const q2 = new T.Color();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { t0 = performance.now(); requestAnimationFrame(frame); } });
+  gl.compile(scene, cam); gl.initTexture(glow); // everything is made ready before the first scroll
   document.documentElement.dataset.stones = N; document.documentElement.classList.add("three");
   if (globalThis.byHand) globalThis.byHand.step = (n) => { for (let i = 0; i < n; i++) frame(t0 + 50, i === n - 1); }; else requestAnimationFrame(frame);
 }
