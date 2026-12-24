@@ -153,7 +153,8 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-bottom:32px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .grid3 .card:hover{transform:translateY(-4px)}
 .grid3 .card{display:flex;flex-direction:column}
-.grid3 .card .plinks{margin-top:auto;padding-top:14px}
+.grid3 .card .plinks,.pgrid .card .plinks{margin-top:auto;padding-top:14px}
+.pgrid .card{display:flex;flex-direction:column}
 .team{font-size:13px;color:var(--mute);margin-top:4px}
 
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
@@ -293,7 +294,8 @@ en:{
   {t:'Kindergarten Management System',s:'C#, .NET Core Web API, Angular',l:[
    'Layered RESTful Web API (data access, business logic, API).',
    'Angular single-page application for managing groups, staff and daily attendance.'],links:[['code',GH]]},
-  {t:'Nonprofit Website, Mitzmichim MeHalev',s:'Responsive Hebrew (RTL) website, deployed on Vercel',d:'Live website for a nonprofit that supports people coping with mental-health challenges and their families, including support services, volunteering, donations and a 24/7 hotline.',links:[['live','https://shiran-site.vercel.app/']]}],
+  {t:'Nonprofit Website, Mitzmichim MeHalev',s:'Responsive Hebrew (RTL) website, deployed on Vercel',d:'Live website for a nonprofit that supports people coping with mental-health challenges and their families, including support services, volunteering, donations and a 24/7 hotline.',links:[['live','https://shiran-site.vercel.app/']]},
+  {t:'Interactive 3D Landing Page',s:'JavaScript, Three.js, WebGL, GLSL',d:'My own site for clients: a house made of 2,700 stones that comes apart as you scroll and rebuilds itself into any name you type. One set of instanced blocks moved by a custom shader, with a plain-text fallback, keyboard support and reduced-motion mode. Built with Claude Code.',links:[['live','studio/']]}],
  skills:[
   ['Backend & APIs','Python, Java, FastAPI, Spring Boot, Spring Security, Node.js, Express, .NET Core, REST APIs, Microservices'],
   ['Databases & tools','PostgreSQL, SQL (advanced queries), SQLite, MongoDB, Docker, Git, Linux'],
@@ -335,7 +337,8 @@ he:{
   {t:'מערכת לניהול גן ילדים',s:'C#‎, .NET Core Web API, Angular',l:[
    'RESTful Web API בארכיטקטורת שכבות (גישה לנתונים, לוגיקה עסקית, API).',
    'אפליקציית SPA ב-Angular לניהול קבוצות, צוות ונוכחות יומית.'],links:[['code',GH]]},
-  {t:'אתר לעמותת "מצמיחים מהלב"',s:'אתר רספונסיבי בעברית (RTL), באוויר ב-Vercel',d:'אתר פעיל לעמותה המלווה מתמודדי נפש ובני משפחותיהם, הכולל תחומי תמיכה, התנדבות, תרומות וקו חם 24/7.',links:[['live','https://shiran-site.vercel.app/']]}],
+  {t:'אתר לעמותת "מצמיחים מהלב"',s:'אתר רספונסיבי בעברית (RTL), באוויר ב-Vercel',d:'אתר פעיל לעמותה המלווה מתמודדי נפש ובני משפחותיהם, הכולל תחומי תמיכה, התנדבות, תרומות וקו חם 24/7.',links:[['live','https://shiran-site.vercel.app/']]},
+  {t:'דף נחיתה תלת-ממדי אינטראקטיבי',s:'JavaScript, Three.js, WebGL, GLSL',d:'האתר שלי ללקוחות: בית מ-2,700 אבנים שמתפרק בגלילה, ובונה את עצמו מחדש לכל שם שכותבים. כל האבנים מצוירות יחד וזזות בעזרת Shader שנכתב במיוחד, עם גרסת טקסט למכשירים בלי תלת-ממד, תמיכה במקלדת ומצב מופחת תנועה. נבנה עם Claude Code.',links:[['live','studio/']]}],
  skills:[
   ['Backend ו-APIs','Python, Java, FastAPI, Spring Boot, Spring Security, Node.js, Express, .NET Core, REST APIs, Microservices'],
   ['מסדי נתונים וכלים','PostgreSQL, SQL (advanced queries), SQLite, MongoDB, Docker, Git, Linux'],
@@ -480,7 +483,7 @@ const setLang=l=>{lang=l;const d=D[l],h=d.h,k=d.k;
 <section class="s" id="ai">${head(d.ai.k,d.ai.h)}<p class="about rv">${esc(d.ai.p)}</p>
  <div class="grid3" style="margin-top:28px">${d.ai.c.map(e=>entry(e,h)).join('')}</div><p class="aisite rv">✦ ${esc(d.ai.site)}</p></section>
 <section class="s" id="experience">${head(k.exp,h.exp)}<div class="tl">${d.exp.map(e=>entry(e,h)).join('')}</div></section>
-<section class="s" id="projects">${head(k.proj,h.proj)}<div class="grid3">${d.proj.map(e=>entry(e,h,{team:1,chips:1})).join('')}</div></section>
+<section class="s" id="projects">${head(k.proj,h.proj)}<div class="grid2 pgrid">${d.proj.map(e=>entry(e,h,{team:1,chips:1})).join('')}</div></section>
 <section class="s" id="skills">${head(k.skills,h.skills)}<div class="skills">${d.skills.map(([t,v])=>`<div class="card rv"><h3>${esc(t)}</h3>${chips(v)}</div>`).join('')}</div></section>
 <section class="s" id="education">${head(k.edu,h.edu)}<div class="grid2">${d.edu.map(e=>entry(e,h)).join('')}${entry({...d.vol,t:d.vol.t},h)}<article class="card rv"><h3>${esc(h.lang)}</h3><p class="d">${esc(d.langs)}</p></article></div></section>
 <section class="contact rv" id="contact"><p class="kicker">${esc(k.contact)}</p><h2 class="display grad">${esc(d.contactH)}</h2><p>${esc(d.contactP)}</p>
