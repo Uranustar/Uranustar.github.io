@@ -133,7 +133,7 @@ function start() {
   const dot = document.createElement("canvas"); dot.width = dot.height = 128; { const g = dot.getContext("2d"), q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, "rgba(255,240,210,1)"); q.addColorStop(0.12, "rgba(255,222,150,.9)"); q.addColorStop(0.4, "rgba(255,196,96,.22)"); q.addColorStop(1, "rgba(255,186,84,0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }
   const glow = new T.CanvasTexture(dot), spr = (k) => { const s = new T.Sprite(new T.SpriteMaterial({ map: glow, blending: T.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.setScalar(k); stones.add(s); return s; };
   const pool = new T.Mesh(new T.PlaneGeometry(13, 11), new T.MeshBasicMaterial({ map: glow, color: "#c98a3c", transparent: true, depthWrite: false, blending: T.AdditiveBlending })); pool.rotation.x = -Math.PI / 2; pool.position.set(0, -4, 5.4); stones.add(pool);
-  const spark = spr(1.3), core = spr(9), sparkLight = new T.PointLight("#ffdc94", 0, 0, 2); stones.add(sparkLight); spark.material.blending = T.NormalBlending; spark.material.color.set("#f2a65a");
+  const spark = spr(1.3), core = spr(9); spark.material.blending = T.NormalBlending; spark.material.color.set("#f2a65a");
 
   // a quiet halo in front of every window and the door
   const veil = document.createElement("canvas"); veil.width = veil.height = 128; { const g = veil.getContext("2d"), q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, "rgba(255,190,110,.3)"); q.addColorStop(0.45, "rgba(255,180,96,.2)"); q.addColorStop(1, "rgba(255,170,80,0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }
@@ -261,7 +261,7 @@ function start() {
     core.material.opacity = 0.3 * (0.04 + 0.26 * ring + 0.13 * inside + 0.12 * (a === "home" || b === "home" ? k : 0)); core.scale.setScalar(6 + ring * 2 + inside * 7);
     const ang = time * 0.9, q3 = u.uS.value; if (nets > ring) { const w = (time * 0.45) % 1, n = Math.floor(time * 0.45) % 6, P = [[-3.9, 2.1, 0.6], [3.7, 2.4, -0.7], [-3.3, -2.5, -0.8], [3.8, -2, 1], [0.4, 3.7, -1], [-0.5, -3.8, 0.8]][n]; q3.set(P[0] * w, P[1] * w, P[2] * w); } else { const z = Math.sin(ang) * 4.8; q3.set(Math.cos(ang) * 4.8, -z * 0.479, z * 0.877); const x = q3.x; q3.x = x * 0.98 - q3.y * 0.2; q3.y = x * 0.2 + q3.y * 0.98; }
     const hl = (a === "house" ? (1 - k) ** 2 : 0) * (1 - day) * u.uLit.value ** 2 * 0.55; for (const h of halos) { h.material.opacity = hl; h.visible = hl > 0.01; }
-    const sp = Math.max(ring, nets); u.uSp.value = sp; spark.position.copy(q3); spark.material.opacity = sp; sparkLight.position.copy(q3); sparkLight.intensity = sp * 4;
+    const sp = Math.max(ring, nets); u.uSp.value = sp; spark.position.copy(q3); spark.material.opacity = sp;
     // the plane: once at the beginning, and once more with the message
     if (trip < 2) { if (now > 0.2) trip = 2; else if (seen > 0.5) trip += dt / 7.5; if (trip > 0 && !breath) { breath = 1; u.uW.value.set(0, 1.68, 3); u.uWk.value = 0.3; u.uWt.value = 0; } u.uPath.value = trip >= 2 ? 1 : clamp((trip - 0.63) / 0.13); if (mailed < 0) fly(OUT, trip, small ? 1.5 : 1.35); }
     if (mailed >= 0) { mailed += still ? 9 : dt / 3; fly(BACK, mailed, small ? 1.5 : 1.35); if (mailed >= 1) { mailed = -1; plane3.visible = false; puff.forEach((m) => (m.visible = false)); u.uW.value.set(0, 1.68, 3); u.uWk.value = 0.3; u.uWt.value = 0; say(); } }
@@ -271,7 +271,7 @@ function start() {
     if (draw) gl.render(scene, cam);
     if (globalThis.byHand) return; // tests move the clock themselves
     // a tired device gets an easier picture
-    if (++frames > 40 && dt > 0.026 && ratio > 0.7 && ++slow === 40) { slow = 0; ratio = Math.max(0.7, ratio * 0.85); size(); }
+    if (++frames > 90 && ratio > 0.7) { slow = dt > 0.026 ? slow + 1 : Math.max(0, slow - 0.6); if (slow > 40) { slow = 0; ratio = Math.max(0.7, ratio * 0.85); size(); } }
     if (!document.hidden) requestAnimationFrame(frame);
   }
   const q2 = new T.Color();
