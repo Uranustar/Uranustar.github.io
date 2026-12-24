@@ -35,6 +35,11 @@ main,header,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
+<style>
+[data-look] .top .btn{--text:#10362c}[data-look=wood] #write,[data-look=wood] #faq,[data-look=wood] footer{background:#17382d}[data-look=pastel] #write,[data-look=pastel] #faq,[data-look=pastel] footer{background:#2f544b}[data-look=wood] #rail i{background:#8a5a2c}[data-look=pastel] #rail i{background:#d98d79}[data-look=wood].three body{background:#efe6d4}[data-look=pastel].three body{background:#f7ede6}
+[data-look=wood] #desk [data-n="0"]{background:#17382d}[data-look=wood] #desk [data-n="2"]{background:#74441b}[data-look=pastel] #desk [data-n="0"]{background:#a64a33}[data-look=pastel] #desk [data-n="2"]{background:#3d6758}
+[data-look] .hint::before{background:linear-gradient(transparent,#a9683a)}
+</style>
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <style>
@@ -210,6 +215,6 @@ b.disabled=false;b.textContent='שליחה'});
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('michalweb216@gmail.com');e.target.textContent='הועתק'}catch{e.target.textContent='אפשר לסמן ולהעתיק'}setTimeout(()=>e.target.textContent='להעתיק את הכתובת',2500)});
 }
 </script>
-<script type="module" src="main.js?v=10"></script>
+<script type="module" src="main.js?v=11"></script>
 </body>
 </html>

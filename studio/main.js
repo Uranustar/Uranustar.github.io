@@ -20,6 +20,15 @@ const VIEW = {
   home: { d: 27, y: 1.8, r: 0.5, sway: 0.12, sky: "#fbf7ee", far: "#e4e6d6", low: "#ccd3c0", lamp: 60, day: 1 },
 };
 const BROAD = new Set(["rings", "site", "dash", "portal", "stairs"]); // these need a step back on a phone
+// two other sets of colours to compare, only with ?look=wood or ?look=pastel in the address
+const LOOKS = {
+  wood: { sky: "#faf5ea", fars: ["#b9cdbd", "#d8cbb4", "#c3d2c2", "#dccfb8", "#a9c6b8", "#c9d3bf"], lows: ["#e4d6bd", "#dcc9a9", "#d9d6c0"], grain: 1,
+    kinds: ["vec4(mix(vec3(.44,.225,.092),vec3(.64,.37,.17),r),0.)", "vec4(mix(vec3(.012,.082,.058),vec3(.028,.140,.100),r),0.)", "vec4(mix(vec3(.90,.58,.22),vec3(1.,.70,.32),r),1.)", "vec4(mix(vec3(.70,.52,.33),vec3(.86,.70,.49),r),0.)", "vec4(mix(vec3(.46,.12,.045),vec3(.62,.19,.075),r),.35)"] },
+  pastel: { sky: "#fdf9f3", fars: ["#bfdcd8", "#e9d3dc", "#c9d9ea", "#f3dccd", "#c4e0d2", "#dcd6ea"], lows: ["#f6e3d3", "#e6ecdc", "#f3dde0"], grain: 0,
+    kinds: ["vec4(mix(vec3(.27,.47,.40),vec3(.40,.61,.52),r),0.)", "vec4(mix(vec3(.78,.32,.25),vec3(.88,.45,.36),r),0.)", "vec4(mix(vec3(.96,.66,.27),vec3(1.,.78,.42),r),1.)", "vec4(mix(vec3(.80,.66,.56),vec3(.93,.82,.70),r),0.)", "vec4(mix(vec3(.82,.36,.33),vec3(.90,.48,.44),r),.4)"] },
+};
+const lookName = new URLSearchParams(location.search).get("look"), LOOK = LOOKS[lookName];
+if (LOOK) { document.documentElement.dataset.look = lookName; acts.forEach((a) => a.classList.remove("night")); Object.values(VIEW).forEach((v, i) => { v.sky = LOOK.sky; v.far = LOOK.fars[i % 6]; v.low = LOOK.lows[i % 3]; v.day = 1; }); }
 for (const v of Object.values(VIEW)) { v.sky = new T.Color(v.sky); v.far = new T.Color(v.far); v.low = new T.Color(v.low); }
 
 /** A cube with soft edges out of 24 points only: every face is drawn a little smaller, and the gaps are closed with slopes that share the same points. */
@@ -74,7 +83,7 @@ function start() {
   };
   const up = (list, y) => (side ? list : list.map((p) => [p[0], p[1] + y, p[2], p[3], p[4]])); // on a phone the words need the lower half
   const few = (list) => (list.length <= N ? list : list.filter((_, i) => Math.floor((i * N) / list.length) !== Math.floor(((i - 1) * N) / list.length)));
-  const shape = { house: pack(H, true), boom: pack(S.boom(H, innerWidth > 900), true), rings: pack(few(S.rings())), name: pack(S.word("השם שלכם", N)), site: pack(few(S.site())), dash: pack(few(up(S.dash(), 1.7))), net: pack(few(S.net())), portal: pack(few(S.portal())), stairs: pack(few(S.stairs())), key: pack(few(up(S.key(), innerHeight < 740 ? -0.5 : 0.6))), home: pack(H, true) };
+  const shape = { house: pack(H, true), boom: pack(S.boom(H, innerWidth > 900), true), rings: pack(few(S.rings())), name: pack(S.word("השם שלכם", N, 8.6, LOOK ? 1 : 3)), site: pack(few(S.site())), dash: pack(few(up(S.dash(), 1.7))), net: pack(few(S.net())), portal: pack(few(S.portal())), stairs: pack(few(S.stairs())), key: pack(few(up(S.key(), innerHeight < 740 ? -0.5 : 0.6))), home: pack(H, true) };
 
   const base = softBox(0.075), geo = new T.InstancedBufferGeometry();
   geo.index = base.index; geo.setAttribute("position", base.attributes.position); geo.setAttribute("normal", base.attributes.normal); geo.instanceCount = N;
@@ -86,12 +95,13 @@ function start() {
   for (let i = 0; i < N * 4; i++) R[i] = rnd();
   geo.setAttribute("aA", A); geo.setAttribute("aB", B); geo.setAttribute("aR", new T.InstancedBufferAttribute(R, 4)); geo.setAttribute("aK", K);
   const u = { uE: { value: 0 }, uT: { value: 0 }, uM: { value: new T.Vector3(99, 0, 0) }, uP: { value: 0 }, uW: { value: new T.Vector3() }, uWt: { value: 9 }, uL: { value: 1 }, uS: { value: new T.Vector3() }, uSp: { value: 0 }, uLit: { value: 0 }, uHm: { value: 1 }, uCalm: { value: still ? 0.15 : 1 } };
+  const KIND = LOOK ? `vec4 kind(float k,float r){return k<.5?${LOOK.kinds[0]}:k<1.5?${LOOK.kinds[1]}:k<2.5?${LOOK.kinds[2]}:k<3.5?${LOOK.kinds[3]}:${LOOK.kinds[4]};}` : "vec4 kind(float k,float r){return k<.5?vec4(mix(vec3(.005,.050,.036),vec3(.016,.108,.076),r),0.):k<1.5?vec4(mix(vec3(.50,.085,.014),vec3(.72,.155,.024),r),0.):k<2.5?vec4(mix(vec3(.72,.33,.085),vec3(.95,.56,.20),r),1.):k<3.5?vec4(mix(vec3(.62,.42,.25),vec3(.86,.66,.43),r),0.):vec4(mix(vec3(.70,.17,.03),vec3(.90,.27,.05),r),.8);}";
   const mat = new T.MeshStandardMaterial({ roughness: 0.46, metalness: 0.02 });
   mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>
-      attribute vec4 aA,aB,aR; attribute vec2 aK; uniform float uE,uT,uP,uWt,uSp,uCalm,uLit,uHm; uniform vec3 uM,uW,uS; varying vec4 vF; varying float vHot,vLit;
-      vec4 kind(float k,float r){return k<.5?vec4(mix(vec3(.005,.050,.036),vec3(.016,.108,.076),r),0.):k<1.5?vec4(mix(vec3(.50,.085,.014),vec3(.72,.155,.024),r),0.):k<2.5?vec4(mix(vec3(.72,.33,.085),vec3(.95,.56,.20),r),1.):k<3.5?vec4(mix(vec3(.62,.42,.25),vec3(.86,.66,.43),r),0.):vec4(mix(vec3(.70,.17,.03),vec3(.90,.27,.05),r),.8);}
+      attribute vec4 aA,aB,aR; attribute vec2 aK; uniform float uE,uT,uP,uWt,uSp,uCalm,uLit,uHm; uniform vec3 uM,uW,uS; varying vec4 vG; varying vec4 vF; varying float vHot,vLit;
+      ${KIND}
       mat3 turn(vec3 a,float t){a=normalize(a);float s=sin(t),c=cos(t),o=1.-c;return mat3(o*a.x*a.x+c,o*a.x*a.y+a.z*s,o*a.z*a.x-a.y*s,o*a.x*a.y-a.z*s,o*a.y*a.y+c,o*a.y*a.z+a.x*s,o*a.z*a.x+a.y*s,o*a.y*a.z-a.x*s,o*a.z*a.z+c);}`)
       .replace("#include <beginnormal_vertex>", `
       float e=clamp(uE*1.5-aR.x*.5,0.,1.); e=e*e*(3.-2.*e); float mid=sin(e*3.14159);
@@ -106,9 +116,9 @@ function start() {
       mat3 rot=turn(aR.yzw-.5,(mid*(2.+4.*aR.x)+near*1.6+wave*2.)*uCalm);
       vF=mix(kind(aK.x,aR.w),kind(aK.y,aR.w),e); vHot=near*.4+wave*.6+uSp*exp(-dot(p-uS,p-uS)*1.3)*.5;
       vec3 objectNormal=rot*normal;`)
-      .replace("#include <begin_vertex>", "vec3 transformed=rot*position*s+p;");
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec4 vF; varying float vHot,vLit; uniform float uL;")
-      .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=vF.rgb*mix(1.,mix(.16,1.,vLit),vF.a);")
+      .replace("#include <begin_vertex>", "vec3 transformed=rot*position*s+p; vG=vec4(position,aR.w);");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec4 vG; varying vec4 vF; varying float vHot,vLit; uniform float uL;")
+      .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=vF.rgb*mix(1.,mix(.16,1.,vLit),vF.a);" + (LOOK?.grain ? "\nfloat gr=sin((vG.y+vG.z)*26.+sin(vG.x*3.+vG.w*40.)*2.2+vG.w*60.)*.5+.5; diffuseColor.rgb*=mix(1.,.80+.24*gr,1.-vF.a);" : ""))
       .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=vF.rgb*vec3(1.05,.98,.9)*(vF.a*uL*.52*vLit)+vec3(1.,.58,.2)*(vHot*.45);");
   };
   const mesh = new T.Mesh(geo, mat); mesh.frustumCulled = false; stones.add(mesh);
@@ -156,7 +166,7 @@ function start() {
   /** the small stones that waited inside the house climb out and become a sign over its door */
   const signed = (text, kind) => { const f = pack(H, true); S.sign(text, spare.length, kind).forEach((p, n) => { const i = spare[n]; f.set(p.slice(0, 4), i * 4); f[N * 4 + i] = p[4]; }); return f; };
   const gift = document.documentElement.dataset.for;
-  const rename = () => { const own = $("name").value.trim(), v = own || "השם שלכם"; if (v === last) return; last = v; change("name", pack(S.word(v, N)), 1.6); shape.home = own ? signed(own, 2) : pack(H, true); from = -1; };
+  const rename = () => { const own = $("name").value.trim(), v = own || "השם שלכם"; if (v === last) return; last = v; change("name", pack(S.word(v, N, 8.6, LOOK ? 1 : 3)), 1.6); shape.home = own ? signed(own, 2) : pack(H, true); from = -1; };
   $("name").addEventListener("input", rename);
   document.fonts?.load?.('700 40px "IBM Plex Sans Hebrew"', "אבג").then(() => { last = ""; rename(); if (gift) shape.house = signed(gift, 2); from = -1; }).catch(() => {});
 
@@ -179,7 +189,7 @@ function start() {
     return i + t;
   };
   let from = -1, now = place(), soon = now, seen = 0, t0 = performance.now(), slow = 0, frames = 0;
-  const look = { d: still ? 26 : 74, y: 2, r: still ? -0.55 : -1.1, lamp: 0, day: 0, sky: new T.Color("#14535f"), far: new T.Color("#04161e"), low: new T.Color("#0d3f49") }, cur = new T.Vector3(99, 0, 0);
+  const look = { d: still ? 26 : 74, y: 2, r: still ? -0.55 : -1.1, lamp: 0, day: VIEW.house.day, sky: VIEW.house.sky.clone(), far: VIEW.house.far.clone(), low: VIEW.house.low.clone() }, cur = new T.Vector3(99, 0, 0);
   const flow = [...document.querySelectorAll("#flow li")], bar = document.querySelector("#rail i");
 
   function frame(t, draw = true) {
@@ -214,7 +224,7 @@ function start() {
     // lamp, spark
     const ring = (a === "rings" ? 1 - k : 0) + (b === "rings" && a !== "rings" ? k : 0), nets = (a === "net" ? 1 - k : 0) + (b === "net" && a !== "net" ? k : 0);
     lamp.intensity = look.lamp * (0.94 + 0.06 * Math.sin(time * 2.1)); lamp.position.set(0, -Math.min(1, home), 0); u.uL.value = 0.35 + 0.65 * Math.max(a === "house" ? 1 - k : 0, b === "home" ? k : 0, a === "home" ? 1 : 0, ring * 0.6) + 0.3 * (1 - day) + 0.5 * inside;
-    core.material.opacity = 0.04 + 0.26 * ring + 0.13 * inside + 0.12 * (a === "home" || b === "home" ? k : 0); core.scale.setScalar(6 + ring * 2 + inside * 7);
+    core.material.opacity = (LOOK ? 0.3 : 1) * (0.04 + 0.26 * ring + 0.13 * inside + 0.12 * (a === "home" || b === "home" ? k : 0)); core.scale.setScalar(6 + ring * 2 + inside * 7);
     const ang = time * 0.9, q3 = u.uS.value; if (nets > ring) { const w = (time * 0.45) % 1, n = Math.floor(time * 0.45) % 6, P = [[-3.9, 2.1, 0.6], [3.7, 2.4, -0.7], [-3.3, -2.5, -0.8], [3.8, -2, 1], [0.4, 3.7, -1], [-0.5, -3.8, 0.8]][n]; q3.set(P[0] * w, P[1] * w, P[2] * w); } else { const z = Math.sin(ang) * 4.8; q3.set(Math.cos(ang) * 4.8, -z * 0.479, z * 0.877); const x = q3.x; q3.x = x * 0.98 - q3.y * 0.2; q3.y = x * 0.2 + q3.y * 0.98; }
     const hl = (a === "house" ? (1 - k) ** 2 : 0) * (1 - day) * u.uLit.value ** 2 * 0.55; for (const h of halos) { h.material.opacity = hl; h.visible = hl > 0.01; }
     const sp = Math.max(ring, nets); u.uSp.value = sp; spark.position.copy(q3); spark.material.opacity = sp; sparkLight.position.copy(q3); sparkLight.intensity = sp * 12;
