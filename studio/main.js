@@ -1,4 +1,4 @@
-import * as T from "./lib/three-small-0.188.min.js?v=2";
+import * as T from "./lib/three-small-0.188.min.js?v=3";
 import * as S from "./shapes.js?v=12";
 
 const $ = (i) => document.getElementById(i), canvas = $("sky"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -92,26 +92,27 @@ function start() {
   const R = new Float32Array(N * 4);
   for (let i = 0; i < N * 4; i++) R[i] = rnd();
   geo.setAttribute("aA", A); geo.setAttribute("aB", B); geo.setAttribute("aR", new T.InstancedBufferAttribute(R, 4)); geo.setAttribute("aK", K);
-  const u = { uE: { value: 0 }, uT: { value: 0 }, uM: { value: new T.Vector3(99, 0, 0) }, uP: { value: 0 }, uW: { value: new T.Vector3() }, uWt: { value: 9 }, uL: { value: 1 }, uS: { value: new T.Vector3() }, uSp: { value: 0 }, uLit: { value: 0 }, uHm: { value: 1 }, uCalm: { value: still ? 0.15 : 1 } };
+  const u = { uE: { value: 0 }, uT: { value: 0 }, uM: { value: new T.Vector3(99, 0, 0) }, uP: { value: 0 }, uW: { value: new T.Vector3() }, uWt: { value: 9 }, uL: { value: 1 }, uS: { value: new T.Vector3() }, uSp: { value: 0 }, uLit: { value: 0 }, uHm: { value: 1 }, uCalm: { value: still ? 0.15 : 1 }, uPath: { value: still ? 1 : 0 }, uWk: { value: 1 } };
   const KIND = `vec4 kind(float k,float r){return k<.5?${LOOK.kinds[0]}:k<1.5?${LOOK.kinds[1]}:k<2.5?${LOOK.kinds[2]}:k<3.5?${LOOK.kinds[3]}:k<4.5?${LOOK.kinds[4]}:vec4(mix(vec3(.045,.022,.012),vec3(.085,.042,.022),r),0.);}`;
   const mat = new T.MeshStandardMaterial({ roughness: 0.72, metalness: 0.02 });
   mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>
-      attribute vec4 aA,aB,aR; attribute vec2 aK; uniform float uE,uT,uP,uWt,uSp,uCalm,uLit,uHm; uniform vec3 uM,uW,uS; varying vec4 vG; varying vec4 vF; varying float vHot,vLit;
+      attribute vec4 aA,aB,aR; attribute vec2 aK; uniform float uWk,uPath,uE,uT,uP,uWt,uSp,uCalm,uLit,uHm; uniform vec3 uM,uW,uS; varying vec4 vG; varying vec4 vF; varying float vHot,vLit;
       ${KIND}
       mat3 turn(vec3 a,float t){a=normalize(a);float s=sin(t),c=cos(t),o=1.-c;return mat3(o*a.x*a.x+c,o*a.x*a.y+a.z*s,o*a.z*a.x-a.y*s,o*a.x*a.y-a.z*s,o*a.y*a.y+c,o*a.y*a.z+a.x*s,o*a.z*a.x+a.y*s,o*a.y*a.z-a.x*s,o*a.z*a.z+c);}`)
       .replace("#include <beginnormal_vertex>", `
       float e=clamp(uE*1.5-aR.x*.5,0.,1.); e=e*e*(3.-2.*e); float mid=sin(e*3.14159);
       vec3 p=mix(aA.xyz,aB.xyz,e); float s=mix(aA.w,aB.w,e);
+      float isPath=step(3.4,aA.z)*step(aA.y,-3.9)*step(.2,aA.w)*uHm, laid=mix(1.,smoothstep(0.,.16,uPath*1.2-(aA.z-3.5)/4.),isPath); s*=laid; p.y+=(1.-laid)*1.3;
       vec3 dir=normalize(aR.yzw-.5+p*.08);
       p+=dir*mid*(1.2+2.8*aR.y)*uCalm; p.y+=mid*(aR.z-.35)*1.8*uCalm;
       p+=vec3(sin(uT*.7+aR.y*40.),cos(uT*.6+aR.z*40.),sin(uT*.5+aR.w*40.))*(s<.1&&p.z<-2.6?.35:.01)*uCalm;
       vec3 away=p-uM; float near=exp(-dot(away,away)*.34)*uP;
       p+=normalize(away+vec3(0.,0.,.6))*near*1.15;
       float win=abs(aA.x)<1.3&&aA.z>2.&&aA.y<-.9?0.:fract(sin(dot(floor(aA.xyz*vec3(.42,.3,.5)+.5),vec3(12.9,78.2,37.7)))*437.5)*.9+.02; vLit=mix(1.,step(win,uLit),uHm);
-      float wd=distance(p,uW),wave=exp(-pow(wd-uWt*9.,2.)*.9)*exp(-uWt*1.5)*step(uWt,4.); p+=normalize(p-uW+.001)*wave*1.3;
-      mat3 rot=turn(aR.yzw-.5,(mid*(2.+4.*aR.x)+near*1.6+wave*2.)*uCalm);
+      float wd=distance(p,uW),wave=exp(-pow(wd-uWt*9.,2.)*.9)*exp(-uWt*1.5)*step(uWt,4.); p+=normalize(p-uW+.001)*wave*1.3*uWk;
+      mat3 rot=turn(aR.yzw-.5,(mid*(2.+4.*aR.x)+near*1.6+wave*2.*uWk)*uCalm);
       vF=mix(kind(aK.x,aR.w),kind(aK.y,aR.w),e); vHot=near*.4+wave*.6+uSp*exp(-dot(p-uS,p-uS)*1.3)*.5;
       vec3 objectNormal=rot*normal;`)
       .replace("#include <begin_vertex>", "vec3 transformed=rot*position*s+p; vG=vec4(position,aR.w);");
@@ -138,6 +139,21 @@ function start() {
   const veil = document.createElement("canvas"); veil.width = veil.height = 128; { const g = veil.getContext("2d"), q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, "rgba(255,190,110,.3)"); q.addColorStop(0.45, "rgba(255,180,96,.2)"); q.addColorStop(1, "rgba(255,170,80,0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }
   const soft = new T.CanvasTexture(veil);
   const halos = [[-2.31, -1.47, 3.5, 3.6], [2.31, -1.47, 3.5, 3.6], [0, 1.68, 3.3, 2.7], [0, -2.6, 3.4, 4.4], [4.2, -1.47, 1.26, 3], [4.2, -1.47, -1.26, 3]].map(([x, y, z, k]) => { const h = spr(k); h.material.map = soft; h.position.set(x, y, z); h.material.color.set("#ff9a3c"); return h; });
+
+  // ---- a paper plane: it leaves the upper window, goes around the house and lays the path. At the end it brings the message back ----
+  const paper = new T.BufferGeometry(); paper.setAttribute("position", new T.Float32BufferAttribute([0, 0, 1, -0.62, 0.1, -0.75, -0.09, 0, -0.75, 0, 0, 1, 0.09, 0, -0.75, 0.62, 0.1, -0.75, 0, 0, 1, -0.09, 0, -0.75, 0, -0.34, -0.7, 0, 0, 1, 0, -0.34, -0.7, 0.09, 0, -0.75], 3)); paper.computeVertexNormals();
+  const plane3 = new T.Mesh(paper, new T.MeshStandardMaterial({ color: "#fffaf0", emissive: "#8d9a90", emissiveIntensity: 0.35, side: T.DoubleSide, roughness: 0.9, flatShading: true })); plane3.visible = false; stones.add(plane3);
+  const puff = Array.from({ length: 16 }, () => { const m = new T.Mesh(new T.PlaneGeometry(0.11, 0.11), new T.MeshBasicMaterial({ color: "#7fa08f", transparent: true, depthWrite: false })); m.visible = false; stones.add(m); return m; });
+  const OUT = [[0, 1.68, 0.6], [0, 1.75, 4.6], [-4.4, 3.4, 5.4], [-6.8, 4.4, -0.6], [-1, 6.2, -5.6], [6, 4.4, -2.6], [6.4, 0.6, 3.6], [1.6, -2.4, 4.6], [0, -2.9, 6.6], [1.6, -1.6, 9.6], [7, 1.4, 12.4], [15, 6.5, 13]], BACK = [[16, -3, 11], [9, -1.5, 12], [1, 0.4, 10.5], [-1.6, 1.4, 7.4], [0, 1.68, 4], [0, 1.68, 0.4]];
+  const along = (P, t, v) => { const x = clamp(t) * (P.length - 1), i = Math.min(P.length - 2, Math.floor(x)), f = x - i, a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)], g = (k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * f + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * f * f + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * f * f * f); return v.set(g(0), g(1), g(2)); };
+  const pa = new T.Vector3(), pb = new T.Vector3(), pc = new T.Vector3();
+  const fly = (P, t, small) => { // where it is, where it looks, and how it leans into the turn
+    const on = t > 0 && t < 1; plane3.visible = on; if (on) {
+      along(P, t, pa); along(P, t + 0.012, pb); along(P, t + 0.05, pc); plane3.position.copy(pa); plane3.up.set(0, 1, 0); plane3.lookAt(stones.localToWorld(pb.clone()));
+      const side = (pb.x - pa.x) * (pc.z - pb.z) - (pb.z - pa.z) * (pc.x - pb.x); plane3.rotateZ(clamp(side * 9, -0.9, 0.9)); plane3.scale.setScalar(small * smooth(t * 16) * (P === BACK ? smooth((1 - t) * 9) : 1));
+    }
+    puff.forEach((m, i) => { const q = t - (i + 2) * 0.0105, show = q > 0.02 && q < 0.985 && t < 1.17; m.visible = show; if (show) { along(P, q, m.position); m.quaternion.copy(stones.quaternion).invert(); m.material.opacity = 0.6 * (1 - i / 16); } });
+  };
 
   // the finished work hangs in the stone window
   const shot = new T.TextureLoader().load("work.jpg", (t) => gl.initTexture(t)); shot.colorSpace = T.SRGBColorSpace; shot.anisotropy = 8;
@@ -169,13 +185,14 @@ function start() {
   document.fonts?.load?.('700 40px "IBM Plex Sans Hebrew"', "אבג").then(() => { last = ""; rename(); if (gift) shape.house = signed(gift, 5); from = -1; }).catch(() => {});
 
   // ---- the message was sent: the last house comes apart and the stones say so ----
-  let thanks = 0;
-  addEventListener("sent", () => { thanks = 1; Object.assign(VIEW.home, { d: 19, y: 0, r: 0, sway: 0.07, lamp: 12 }); change("home", pack(up(S.word("ההודעה נשלחה", N, 8.6, 0), innerHeight < 740 ? -0.6 : 1)), 1.6); measure(); });
+  let thanks = 0, mailed = -1;
+  const say = () => { Object.assign(VIEW.home, { d: 19, y: 0, r: 0, sway: 0.07, lamp: 12 }); change("home", pack(up(S.word("ההודעה נשלחה", N, 8.6, 0), innerHeight < 740 ? -0.6 : 1)), 1.6); };
+  addEventListener("sent", () => { thanks = 1; mailed = 0; measure(); });
 
   // ---- the hand of the visitor ----
   const ptr = new T.Vector2(9, 9), want = new T.Vector3(99, 0, 0), ray = new T.Raycaster(), plane = new T.Plane(), q = new T.Vector3(), nrm = new T.Vector3(); let power = 0, over = 0, reach = 3.4;
   const aim = (e) => { ptr.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); over = 1; };
-  addEventListener("pointermove", aim, { passive: true }); addEventListener("pointerdown", (e) => { aim(e); hit(); if (q.lengthSq()) { u.uW.value.copy(want); u.uWt.value = 0; } }, { passive: true });
+  addEventListener("pointermove", aim, { passive: true }); addEventListener("pointerdown", (e) => { aim(e); hit(); if (q.lengthSq()) { u.uW.value.copy(want); u.uWk.value = 1; u.uWt.value = 0; } }, { passive: true });
   document.addEventListener("pointerleave", () => (over = 0)); addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") over = 0; });
   function hit() { cam.getWorldDirection(nrm); plane.setFromNormalAndCoplanarPoint(nrm, stones.position); ray.setFromCamera(ptr, cam); if (ray.ray.intersectPlane(plane, q)) want.copy(stones.worldToLocal(q.clone())).addScaledVector(nrm.clone().transformDirection(stones.matrixWorld.clone().invert()), -reach); }
 
@@ -190,7 +207,7 @@ function start() {
     acts.forEach((s, k) => { const o = Math.round(smooth(2.35 - Math.abs(k - (i + t)) * 5.6) * 100) / 100; if (o === was[k]) return; was[k] = o; s.firstElementChild.style.opacity = o; s.classList.toggle("off", o < 0.3); });
     return i + t;
   };
-  let away = 0, from = -1, now = place(), soon = now, seen = 0, t0 = performance.now(), slow = 0, frames = 0;
+  let trip = still ? 2 : 0, breath = 0, away = 0, from = -1, now = place(), soon = now, seen = 0, t0 = performance.now(), slow = 0, frames = 0;
   const look = { d: still ? 26 : 74, y: 2, r: still ? -0.55 : -1.1, lamp: 0, day: VIEW.house.day, sky: VIEW.house.sky.clone(), far: VIEW.house.far.clone(), low: VIEW.house.low.clone() }, cur = new T.Vector3(99, 0, 0);
   const flow = [...document.querySelectorAll("#flow li")], bar = document.querySelector("#rail i");
 
@@ -213,7 +230,7 @@ function start() {
     look.d = mix(look.d, g("d"), now < 0.15 && seen < 1 ? s * 0.22 : s); look.y = mix(look.y, g("y"), s); look.r = mix(look.r, g("r") + Math.sin(time * 0.35) * g("sway") * u.uCalm.value + (over ? ptr.x * 0.16 : 0), s * 0.6); look.lamp = mix(look.lamp, g("lamp"), s); look.day = mix(look.day, g("day"), s);
     const day = look.day, home = (a === "house" || a === "home" ? 1 - k : 0) + (b === "home" || b === "house" ? k : 0);
     const inside0 = a === "house" ? k : a === "boom" ? 1 - k : 0;
-    u.uHm.value = a === "house" ? 1 - k : 0; moon.color.copy(cool).lerp(warm, Math.max(day, inside0)); moon.intensity = 1.35 + 1.15 * day; pool.material.opacity = Math.min(1, home) ** 2 * (1 - day) * 0.34 * u.uLit.value; pool.visible = pool.material.opacity > 0.01; rim.intensity = 0.9 + 0.3 * day; fill.intensity = 0.42 + 1.25 * day; shade.material.opacity = Math.min(1, home) ** 3 * day * (1 - (away = mix(away, thanks, s))); shade.visible = home > 0.02;
+    u.uHm.value = a === "house" ? 1 - k : 0; moon.color.copy(cool).lerp(warm, Math.max(day, inside0)); moon.intensity = 1.35 + 1.15 * day; pool.material.opacity = Math.min(1, home) ** 2 * (1 - day) * 0.34 * u.uLit.value; pool.visible = pool.material.opacity > 0.01; rim.intensity = 0.9 + 0.3 * day; fill.intensity = 0.42 + 1.25 * day; shade.material.opacity = Math.min(1, home) ** 3 * day * (1 - (away = mix(away, thanks && mailed < 0 ? 1 : 0, s))); shade.visible = home > 0.02;
     document.documentElement.classList.toggle("dark", day < 0.5 || scrollY > floor);
     look.sky.lerp(q2.copy(va.sky).lerp(vb.sky, k), s); look.far.lerp(q2.copy(va.far).lerp(vb.far, k), s); look.low.lerp(q2.copy(va.low).lerp(vb.low, k), s); { const w = back.material.uniforms; w.l.value.copy(look.low); w.st.value = clamp(1 - look.day * 3.2) * (1 - inner); w.t.value = time; } back.material.uniforms.a.value.copy(look.sky); back.material.uniforms.b.value.copy(look.far);
     // through the open front, close to the stones and out on the other side
@@ -230,6 +247,9 @@ function start() {
     const ang = time * 0.9, q3 = u.uS.value; if (nets > ring) { const w = (time * 0.45) % 1, n = Math.floor(time * 0.45) % 6, P = [[-3.9, 2.1, 0.6], [3.7, 2.4, -0.7], [-3.3, -2.5, -0.8], [3.8, -2, 1], [0.4, 3.7, -1], [-0.5, -3.8, 0.8]][n]; q3.set(P[0] * w, P[1] * w, P[2] * w); } else { const z = Math.sin(ang) * 4.8; q3.set(Math.cos(ang) * 4.8, -z * 0.479, z * 0.877); const x = q3.x; q3.x = x * 0.98 - q3.y * 0.2; q3.y = x * 0.2 + q3.y * 0.98; }
     const hl = (a === "house" ? (1 - k) ** 2 : 0) * (1 - day) * u.uLit.value ** 2 * 0.55; for (const h of halos) { h.material.opacity = hl; h.visible = hl > 0.01; }
     const sp = Math.max(ring, nets); u.uSp.value = sp; spark.position.copy(q3); spark.material.opacity = sp; sparkLight.position.copy(q3); sparkLight.intensity = sp * 4;
+    // the plane: once at the beginning, and once more with the message
+    if (trip < 2) { if (now > 0.2) trip = 2; else if (seen > 0.5) trip += dt / 7.5; if (trip > 0 && !breath) { breath = 1; u.uW.value.set(0, 1.68, 3); u.uWk.value = 0.3; u.uWt.value = 0; } u.uPath.value = trip >= 2 ? 1 : clamp((trip - 0.63) / 0.13); if (mailed < 0) fly(OUT, trip, small ? 1.5 : 1.35); }
+    if (mailed >= 0) { mailed += still ? 9 : dt / 3; fly(BACK, mailed, small ? 1.5 : 1.35); if (mailed >= 1) { mailed = -1; plane3.visible = false; puff.forEach((m) => (m.visible = false)); u.uW.value.set(0, 1.68, 3); u.uWk.value = 0.3; u.uWt.value = 0; say(); } }
     const step = ring > 0.35 ? Math.floor(((ang / 6.283) * 4) % 4) : -1; flow.forEach((l, j) => l.classList.toggle("on", j === step));
     const show = (a === "portal" ? 1 - smooth(e * 2.2) : 0) + (b === "portal" && a !== "portal" ? smooth((e - 0.6) * 2.5) : 0); pic.material.opacity = show; pic.visible = show > 0.01;
     bar.style.transform = `scaleY(${clamp(scrollY / long)})`;
