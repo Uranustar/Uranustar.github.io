@@ -86,7 +86,7 @@ function start() {
       .replace("#include <begin_vertex>", "vec3 transformed=rot*position*s+p;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec4 vF; varying float vHot,vLit; uniform float uL;")
       .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=vF.rgb*mix(1.,mix(.16,1.,vLit),vF.a);")
-      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=vec3(1.,.7,.28)*(vF.a*uL*.5*vLit+vHot*.45);");
+      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=vec3(1.,.58,.2)*(vF.a*uL*.4*vLit+vHot*.45);");
   };
   const mesh = new T.Mesh(geo, mat); mesh.frustumCulled = false; stones.add(mesh);
 
@@ -161,7 +161,7 @@ function start() {
     const inner = (a === "house" ? 0 : a === "boom" ? 1 : a === "rings" ? 1 - k : 0) + (b === "boom" ? k : 0);
     look.d = mix(look.d, g("d"), now < 0.15 && seen < 1 ? s * 0.22 : s); look.y = mix(look.y, g("y"), s); look.r = mix(look.r, g("r") + Math.sin(time * 0.35) * g("sway") * u.uCalm.value + (over ? ptr.x * 0.16 : 0), s * 0.6); look.lamp = mix(look.lamp, g("lamp"), s); look.day = mix(look.day, g("day"), s);
     const day = look.day, home = (a === "house" || a === "home" ? 1 - k : 0) + (b === "home" || b === "house" ? k : 0);
-    u.uHm.value = a === "house" ? 1 - k : 0; moon.color.copy(cool).lerp(warm, day); moon.intensity = 1.35 + 1.15 * day; pool.material.opacity = Math.min(1, home) ** 2 * (1 - day) * 0.5 * u.uLit.value; pool.visible = pool.material.opacity > 0.01; rim.intensity = 0.9 + 0.3 * day; scene.environmentIntensity = 0.16 + 0.3 * day; if (bloom) bloom.strength = 0.42 * (1 - day); shade.material.opacity = Math.min(1, home) ** 3 * day; shade.visible = home > 0.02;
+    u.uHm.value = a === "house" ? 1 - k : 0; moon.color.copy(cool).lerp(warm, day); moon.intensity = 1.35 + 1.15 * day; pool.material.opacity = Math.min(1, home) ** 2 * (1 - day) * 0.34 * u.uLit.value; pool.visible = pool.material.opacity > 0.01; rim.intensity = 0.9 + 0.3 * day; scene.environmentIntensity = 0.16 + 0.3 * day; if (bloom) bloom.strength = 0.2 * (1 - day); shade.material.opacity = Math.min(1, home) ** 3 * day; shade.visible = home > 0.02;
     document.documentElement.classList.toggle("dark", day < 0.5);
     look.sky.lerp(q2.copy(va.sky).lerp(vb.sky, k), s); look.far.lerp(q2.copy(va.far).lerp(vb.far, k), s); look.low.lerp(q2.copy(va.low).lerp(vb.low, k), s); { const w = back.material.uniforms; w.l.value.copy(look.low); w.st.value = clamp(1 - look.day * 3.2) * (1 - inner); w.t.value = time; } back.material.uniforms.a.value.copy(look.sky); back.material.uniforms.b.value.copy(look.far);
     // through the open front, close to the stones and out on the other side
@@ -173,7 +173,7 @@ function start() {
     if (over) hit(); power = mix(power, over && !still ? 1 : 0, 1 - Math.exp(-dt * 4)); if (cur.x > 50) cur.copy(want); cur.lerp(want, 1 - Math.exp(-dt * 9)); u.uM.value.copy(cur); u.uP.value = power * (1 - 0.7 * inside); u.uWt.value += dt;
     // lamp, spark
     const ring = (a === "rings" ? 1 - k : 0) + (b === "rings" && a !== "rings" ? k : 0), nets = (a === "net" ? 1 - k : 0) + (b === "net" && a !== "net" ? k : 0);
-    lamp.intensity = look.lamp * (0.94 + 0.06 * Math.sin(time * 2.1)); lamp.position.set(0, a === "house" || b === "house" || b === "home" ? -1 : 0, 0); u.uL.value = 0.35 + 0.65 * Math.max(a === "house" ? 1 - k : 0, b === "home" ? k : 0, a === "home" ? 1 : 0, ring * 0.6) + 0.85 * (1 - day);
+    lamp.intensity = look.lamp * (0.94 + 0.06 * Math.sin(time * 2.1)); lamp.position.set(0, a === "house" || b === "house" || b === "home" ? -1 : 0, 0); u.uL.value = 0.35 + 0.65 * Math.max(a === "house" ? 1 - k : 0, b === "home" ? k : 0, a === "home" ? 1 : 0, ring * 0.6) + 0.55 * (1 - day);
     core.material.opacity = 0.04 + 0.2 * ring + 0.12 * inside + 0.12 * (a === "home" || b === "home" ? k : 0); core.scale.setScalar(6 + ring * 2);
     const ang = time * 0.9, q3 = u.uS.value; if (nets > ring) { const w = (time * 0.45) % 1, n = Math.floor(time * 0.45) % 6, P = [[-3.9, 2.1, 0.6], [3.7, 2.4, -0.7], [-3.3, -2.5, -0.8], [3.8, -2, 1], [0.4, 3.7, -1], [-0.5, -3.8, 0.8]][n]; q3.set(P[0] * w, P[1] * w, P[2] * w); } else { const z = Math.sin(ang) * 4.8; q3.set(Math.cos(ang) * 4.8, -z * 0.479, z * 0.877); const x = q3.x; q3.x = x * 0.98 - q3.y * 0.2; q3.y = x * 0.2 + q3.y * 0.98; }
     const sp = Math.max(ring, nets); u.uSp.value = sp; spark.position.copy(q3); spark.material.opacity = sp; sparkLight.position.copy(q3); sparkLight.intensity = sp * 12;
