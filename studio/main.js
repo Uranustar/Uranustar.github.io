@@ -178,7 +178,8 @@ function start() {
   let ratio = Math.min(devicePixelRatio, small ? 1.6 : 1.5);
   let wide = true;
   function size() {
-    const w = canvas.clientWidth, h = canvas.clientHeight; wide = w > 900; gl.setPixelRatio(ratio); gl.setSize(w, h, false);
+    const w = canvas.clientWidth, h = canvas.clientHeight; wide = w > 900; gl.setPixelRatio(Math.min(ratio, Math.sqrt(1.55e6 / (w * h)))); // never more points than an ordinary laptop can draw smoothly
+    gl.setSize(w, h, false);
     cam.aspect = w / h;
     // the stones stand beside the words on a wide screen, and above them on a phone
     if (wide) cam.setViewOffset(w, h, w * 0.215, 0, w, h); else cam.setViewOffset(w, h, 0, h * (innerHeight < 740 ? 0.255 : 0.2), w, h);
@@ -271,7 +272,7 @@ function start() {
     if (draw) gl.render(scene, cam);
     if (globalThis.byHand) return; // tests move the clock themselves
     // a tired device gets an easier picture
-    if (++frames > 90 && ratio > 0.7) { slow = dt > 0.026 ? slow + 1 : Math.max(0, slow - 0.6); if (slow > 40) { slow = 0; ratio = Math.max(0.7, ratio * 0.85); size(); } }
+    if (++frames > 90 && ratio > 0.7) { slow = dt > 0.024 ? slow + 1 : Math.max(0, slow - 0.6); if (slow > 40) { slow = 0; ratio = Math.max(0.7, gl.getPixelRatio() * 0.85); size(); } }
     if (!document.hidden) requestAnimationFrame(frame);
   }
   const q2 = new T.Color();
