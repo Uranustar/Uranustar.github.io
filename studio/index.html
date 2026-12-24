@@ -40,7 +40,7 @@ main,header,footer{position:relative;z-index:1}
 <style>
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,18px);pointer-events:none}.top>*{pointer-events:auto}
 .top{--text:#fff1de}.three:not(.dark) .top{--text:#0b2f26}.logo,.top .btn{transition:color .6s,background .4s}.logo{display:block;color:var(--text);text-decoration:none;padding:6px 0}.logo svg{display:block;height:34px;width:auto;overflow:visible}.logo path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.logo .win{fill:var(--lamp);stroke:none;filter:drop-shadow(0 0 5px var(--lamp))}.three:not(.dark) .logo .win{fill:#e2621f;filter:none}
-.top .btn{min-height:46px;font-size:16px;padding:6px 24px}
+.top .btn{background:rgb(4 26 34/.45)}.three:not(.dark) .top .btn{background:rgb(255 240 220/.6)}.top .btn{min-height:46px;font-size:16px;padding:6px 24px}
 #rail{position:fixed;z-index:4;inset-inline-end:max(1.6vw,8px);top:50%;transform:translateY(-50%);width:2px;height:26vh;background:rgb(190 120 70/.22);border-radius:9px}#rail i{position:absolute;inset:0 0 auto;height:100%;transform-origin:0 0;transform:scaleY(0);background:#d5571b;border-radius:9px}
 @media(max-width:700px){#rail{display:none}}
 </style>
@@ -87,11 +87,6 @@ main,header,footer{position:relative;z-index:1}
   <button class="btn line" id="gift" type="button" hidden>להעתיק קישור לבית עם השם הזה</button>
 </div></section>
 
-<section class="act" data-s="page"><div><h2>דף נחיתה</h2><p>דף אחד עם מטרה אחת: שיבינו מהר מה מציעים, ויפנו. להשקה, לקורס או לשירות חדש.</p></div></section>
-<section class="act" data-s="site"><div><h2>אתר לעסק או לעמותה</h2><p>כמה דפים, טפסים שעובדים, נוח בטלפון, נגיש ונמצא בגוגל. בעיצוב שנולד בשבילכם, ולא נלקח מתבנית.</p></div></section>
-<section class="act" data-s="dash"><div><h2>מערכת ניהול</h2><p>מקום סגור לצוות: פניות עם סטטוס, הזמנות, הרשאות לכל אחד, ועריכת האתר בלי לחכות לאף אחד.</p></div></section>
-<section class="act" data-s="net"><div><h2>חיבורים ואוטומציות</h2><p>מה שעושים ביד כל יום, קורה לבד. טופס שנכנס לרשימה, מייל שיוצא בזמן, מערכות שמדברות זו עם זו.</p></div></section>
-
 <style>#work ul{list-style:none;padding:0;margin:0;display:grid;gap:4px;color:var(--soft)}#work li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--clay);margin-inline-end:14px;vertical-align:middle}</style>
 <section class="act" id="work" data-s="portal"><div>
   <h2>מצמיחים מהלב</h2>
@@ -100,6 +95,22 @@ main,header,footer{position:relative;z-index:1}
   <a class="btn" href="https://shiran-site.vercel.app">להיכנס לאתר</a>
 </div></section>
 
+<section class="act" data-s="site"><div><h2>דף נחיתה, או אתר שלם</h2><p>דף אחד שמסביר מהר ומביא פניות, או כמה דפים עם טפסים שעובדים. נוח בטלפון, נגיש ונמצא בגוגל. בעיצוב שנולד בשבילכם, ולא נלקח מתבנית.</p></div></section>
+
+<style>
+#desk{list-style:none;margin:0;padding:0;width:min(100%,440px)}#desk li{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid rgb(11 47 38/.22);font-size:17px;line-height:1.35}#desk li:last-child{border-bottom:1px solid rgb(11 47 38/.22)}#desk span{flex:1}#desk b{font-weight:500}
+#desk button{min-width:104px;min-height:44px;padding:4px 14px;border:0;border-radius:99px;font:500 16px "IBM Plex Sans Hebrew",Arial,sans-serif;cursor:pointer;transition:background .4s,color .4s}#desk [data-n="0"]{background:#a33d0c;color:#fff}#desk [data-n="1"]{background:#fff1d6;color:#0b2f26}#desk [data-n="2"]{background:#0b2f26;color:#fff1de}
+@media(max-width:900px){#system p{font-size:17px;line-height:1.5}#desk li{padding:4px 0;font-size:16px}}
+</style>
+<section class="act" id="system" data-s="dash"><div>
+  <h2>מערכת ניהול</h2>
+  <p>מקום סגור לצוות: פניות, הזמנות, הרשאות ועריכת האתר. נסו: לחיצה על הסטטוס מעבירה את הפנייה הלאה.</p>
+  <ul id="desk" aria-label="הדגמה של רשימת פניות"><li><span><b>נועה</b>, שאלה על הקורס</span><button type="button" data-n="0">חדשה</button></li><li><span><b>אבי</b>, הצעת מחיר</span><button type="button" data-n="0">חדשה</button></li><li><span><b>דנה</b>, תיאום פגישה</span><button type="button" data-n="1">בטיפול</button></li><li><span><b>יוסי</b>, הזמנה 118</span><button type="button" data-n="2">טופלה</button></li></ul>
+  <p class="small" id="deskSays" aria-live="polite">הדגמה, עם שמות בדויים.</p>
+</div></section>
+
+<section class="act" data-s="net"><div><h2>חיבורים ואוטומציות</h2><p>מה שעושים ביד כל יום, קורה לבד. טופס שנכנס לרשימה, מייל שיוצא בזמן, מערכות שמדברות זו עם זו.</p></div></section>
+
 <style>#how{min-height:210svh}#how ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}#how li b{display:block;font:300 30px/1.2 "IBM Plex Sans Hebrew",Arial,sans-serif}#how li{color:var(--soft);max-width:28em;line-height:1.55}@media(max-width:900px){#how ol{gap:8px}#how li{font-size:16px;line-height:1.4}#how li b{font-size:23px}}</style>
 <section class="act" id="how" data-s="stairs"><div>
   <h2>ארבע מדרגות</h2>
@@ -107,10 +118,10 @@ main,header,footer{position:relative;z-index:1}
 </div></section>
 
 <style>#me p+p{font-size:18px}</style>
-<section class="act" id="me" data-s="num"><div>
+<section class="act" id="me" data-s="key"><div>
   <h2>נעים להכיר, <bdi dir="ltr">Michal</bdi></h2>
-  <p>מהנדסת תוכנה. 98+ בכל מבחני מה״ט, בוגרת בהצטיינות של קמא־טק ומה״ט.</p>
-  <p>חשוב לי שהאתר יהיה יפה, ועוד יותר חשוב לי מה קורה ביום שאחרי: שהטופס באמת מגיע, שהמידע שמור, ושמישהו לא טכני יכול להמשיך לבד. פיתחתי גם שירות AI שמסווג מסמכים לבד, בהתמחות בחברת Smartech.</p>
+  <p>הנדסאית תוכנה, בוגרת בהצטיינות של קמא־טק ומה״ט, עם 98+ בכל המבחנים. בהתמחות בחברת Smartech פיתחתי שירות AI שמסווג מסמכים לבד.</p>
+  <p>חשוב לי שהאתר יהיה יפה, ועוד יותר חשוב לי היום שאחרי: שהטופס באמת מגיע, שהמידע שמור, ושהמפתח אצלכם. גם מי שלא טכני מעדכן את האתר לבד.</p>
 </div></section>
 
 <style>
@@ -136,6 +147,10 @@ footer{background:#0b2f26;color:#fff1de;padding:22px max(6vw,20px)}footer div{ma
   </div>
 </div></section>
 </main>
+<style>
+/* short phones: fewer lines, so the stones keep their half */
+@media(max-width:900px) and (max-height:740px){.act>div{gap:9px;padding-bottom:20px}.act h2{font-size:33px}.act p,#system p,#me p+p{font-size:16px;line-height:1.42}#work ul{gap:0;font-size:16px;line-height:1.5}#work .btn{min-height:48px}#how ol{gap:4px}#how li{font-size:15px;line-height:1.3}#how li b{font-size:20px}#desk li{padding:2px 0}}
+</style>
 <footer><div><span><bdi dir="ltr">Michal</bdi>, אתרים ומערכות</span><nav aria-label="עוד עליי"><a href="https://www.linkedin.com/in/michal-luzon">LinkedIn</a><a href="https://github.com/Uranustar">GitHub</a></nav></div></footer>
 <script>
 // the words work without the 3D scene too: the mail knows the name that was written
@@ -145,11 +160,14 @@ const say=()=>{const v=n.value.trim();$('gift').hidden=!v;$('ask').textContent=v
 // a personal link: whoever opens it finds their name on the house. It stays after the #, so it is never sent to a server
 try{const g=decodeURIComponent((location.hash.match(/^#for=(.+)/)||[])[1]||'').replace(/\s+/g,' ').trim().slice(0,18);if(g){n.value=g;document.documentElement.dataset.for=g;$('forwhom').textContent=`הבית הזה נבנה בשביל ${g}.`}}catch{}
 n.addEventListener('input',say);say();
+// the small desk: a click moves the message on, and the stones hear about it
+const steps=['חדשה','בטיפול','טופלה'];
+$('desk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=(+b.dataset.n+1)%3,who=b.previousElementSibling.querySelector('b').textContent;b.dataset.n=k;b.textContent=steps[k];$('deskSays').textContent=k===2?`הפנייה של ${who} טופלה. מייל תודה היה יוצא עכשיו לבד.`:`הפנייה של ${who}: ${steps[k]}.`;dispatchEvent(new Event('desk'))});
 const copy=async(b,text,back)=>{try{await navigator.clipboard.writeText(text);b.textContent='הועתק'}catch{b.textContent='ההעתקה לא הצליחה'}setTimeout(()=>b.textContent=back,2500)};
 $('gift').addEventListener('click',e=>copy(e.target,location.origin+location.pathname+'#for='+encodeURIComponent(n.value.trim()),'להעתיק קישור לבית עם השם הזה'));
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('michalweb216@gmail.com');e.target.textContent='הועתק'}catch{e.target.textContent='אפשר לסמן ולהעתיק'}setTimeout(()=>e.target.textContent='להעתיק את הכתובת',2500)});
 }
 </script>
-<script type="module" src="main.js?v=3"></script>
+<script type="module" src="main.js?v=6"></script>
 </body>
 </html>

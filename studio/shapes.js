@@ -106,16 +106,6 @@ export function sign(text, max, kind) {
   return [];
 }
 
-export function page() {
-  const out = [], s = 0.27;
-  box(out, -2.7, 2.7, -4, 4, 0, s, 3);
-  box(out, -2.4, 2.4, 3.3, 3.6, 0.3, s); // header
-  box(out, -2.4, 2.4, 0.5, 2.6, 0.34, s, 1); // picture
-  box(out, 0, 2.4, -0.4, -0.4, 0.3, s); box(out, -0.9, 2.4, -1.05, -1.05, 0.3, s); box(out, 0.4, 2.4, -1.7, -1.7, 0.3, s); // text, from the right
-  box(out, 0.55, 2.4, -3.2, -2.75, 0.4, s * 0.8, 2); // the button
-  return out;
-}
-
 export function site() {
   const out = [];
   [[0, 0, 1.6, 0], [-3.4, 0.5, -0.6, 0.55], [3.4, 0.5, -0.6, -0.55]].forEach(([cx, cy, cz, r]) => {
@@ -126,11 +116,24 @@ export function site() {
   return out;
 }
 
-export function dash() {
-  const out = [], s = 0.36, hs = [3, 5, 4, 7, 6, 9, 8, 12];
-  hs.forEach((h, i) => { for (let y = 0; y < h; y++) for (let x = 0; x < 2; x++) for (let z = 0; z < 4; z++) out.push([(i - 3.5) * 1.12 + x * s - s / 2, -2.9 + y * s, (z - 1.5) * s, s * 0.94, y === h - 1 ? (i === 7 ? 2 : 1) : 0]); });
-  for (let x = -14; x <= 14; x++) for (let z = -5; z <= 5; z++) out.push([x * s, -3.35, z * s, s * 0.94, 3]);
-  for (let i = 0; i < 90; i++) { const t = i / 89, a = t * 7, k = Math.min(6, Math.floor(a)), y = hs[k] + (hs[k + 1] - hs[k]) * (a - k); out.push([(a - 3.5) * 1.12, -2.9 + y * s + 0.75, 0, 0.16, 2]); }
+/** The desk of the team: three piles, and every message is a slab of stones that moves from pile to pile. state: 0 new, 1 in work, 2 done. A slab always keeps the same stones. */
+export function dash(state = [0, 0, 1, 2]) {
+  const out = [], s = 0.27, kinds = [1, 3, 0], high = [0, 0, 0], at = (n) => (1 - n) * 3.1;
+  for (let x = -18; x <= 18; x++) for (let z = -6; z <= 6; z++) out.push([x * s, -3.3, z * s, s * 0.94, 3]);
+  for (const n of [0, 1, 2]) for (let x = 0; x < 8; x++) for (let z = 0; z < 8; z++) out.push([at(n) + (x - 3.5) * s, -3.3 + s, (z - 3.5) * s, s * 0.94, kinds[n]]);
+  for (const n of state) {
+    const y0 = -3.3 + s * 2.15 + high[n]++ * s * 4.4;
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 7; x++) for (let z = 0; z < 7; z++) out.push([at(n) + (x - 3) * s, y0 + y * s, (z - 3) * s, s * 0.94, z === 6 && y === 2 && x > 0 && x < 6 ? 2 : kinds[n]]);
+  }
+  return out;
+}
+
+/** The key of the house, for whoever will live in it. Its head is a small house. */
+export function key() {
+  const out = [], s = 0.135, c = Math.cos(-0.62), n = Math.sin(-0.62);
+  const home = (x, y, t) => (Math.abs(x) < 1.55 - t && y > 0.5 + t && y <= 2.4) || (y > 2.4 && y < 4.4 - t * 1.35 && Math.abs(x) < (4.4 - t * 1.35 - y) * 0.95 + (t ? 0 : 0.05));
+  const there = (x, y) => (home(x, y, 0) && !home(x, y, 0.52)) || (Math.abs(x) < 0.27 && y > -4.3 && y <= 0.6) || (x > 0 && ((x < 1.25 && y > -4.1 && y < -3.55) || (x < 0.95 && y > -3.1 && y < -2.55)));
+  for (let x = -2.2; x <= 2.2; x += s) for (let y = -4.4; y <= 4.5; y += s) if (there(x, y)) for (let z = -1.5; z <= 1.5; z++) out.push([(x * c - y * n) * 0.92, (x * n + y * c) * 0.92, z * s, s * 0.9, y > 2.4 ? 1 : 2]);
   return out;
 }
 
