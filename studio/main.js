@@ -11,13 +11,13 @@ const VIEW = {
   boom: { d: 10, y: 0.2, r: -0.15, sway: 0.1, sky: "#1f4249", far: "#030f14", low: "#08212a", lamp: 1, day: 0 },
   rings: { d: 18.5, y: 0.6, r: 0.4, sway: 0.5, sky: "#1a3b42", far: "#030f14", low: "#071c23", lamp: 7, day: 0 },
   name: { d: 18, y: 0, r: 0, sway: 0.07, sky: "#14606b", far: "#031c25", low: "#1b827c", lamp: 12, day: 0.22 },
-  portal: { d: 17.5, y: 0, r: 0.16, sway: 0.07, sky: "#f3e3c8", far: "#3ba89f", low: "#dcb98c", lamp: 9, day: 0.82 },
-  site: { d: 19, y: 0.3, r: 0.1, sway: 0.14, sky: "#f5e8d2", far: "#74c1b0", low: "#dcc09a", lamp: 12, day: 0.92 },
-  dash: { d: 19.5, y: 2.4, r: 0.5, sway: 0.12, sky: "#f6ead6", far: "#a5cdbb", low: "#d9bf9b", lamp: 12, day: 1 },
-  net: { d: 18.5, y: 0, r: 0, sway: 0.5, sky: "#f5e6cf", far: "#93c6b6", low: "#d6b78f", lamp: 16, day: 1 },
-  stairs: { d: 19.5, y: 1.8, r: 0.45, sway: 0.1, sky: "#f5e5cc", far: "#bdd2bd", low: "#d4b088", lamp: 14, day: 1 },
-  key: { d: 17, y: 0, r: -0.12, sway: 0.09, sky: "#f6e9d5", far: "#aacdbd", low: "#d9b994", lamp: 12, day: 1 },
-  home: { d: 27, y: 1.8, r: 0.5, sway: 0.12, sky: "#fdf5e8", far: "#efe0c6", low: "#dfc19a", lamp: 60, day: 1 },
+  portal: { d: 17.5, y: 0, r: 0.16, sway: 0.07, sky: "#f1ebdc", far: "#3ba89f", low: "#c3cdb9", lamp: 9, day: 0.82 },
+  site: { d: 19, y: 0.3, r: 0.1, sway: 0.14, sky: "#f3eee0", far: "#74c1b0", low: "#c6cfbc", lamp: 12, day: 0.92 },
+  dash: { d: 19.5, y: 2.4, r: 0.5, sway: 0.12, sky: "#f4efe3", far: "#a5cdbb", low: "#c9cfbc", lamp: 12, day: 1 },
+  net: { d: 18.5, y: 0, r: 0, sway: 0.5, sky: "#f3eddf", far: "#93c6b6", low: "#c4ccb8", lamp: 16, day: 1 },
+  stairs: { d: 19.5, y: 1.8, r: 0.45, sway: 0.1, sky: "#f3ecde", far: "#b4d0be", low: "#c8ccb8", lamp: 14, day: 1 },
+  key: { d: 17, y: 0, r: -0.12, sway: 0.09, sky: "#f4efe3", far: "#aacdbd", low: "#cacfbd", lamp: 12, day: 1 },
+  home: { d: 27, y: 1.8, r: 0.5, sway: 0.12, sky: "#fbf7ee", far: "#e4e6d6", low: "#ccd3c0", lamp: 60, day: 1 },
 };
 const BROAD = new Set(["rings", "site", "dash", "portal", "stairs"]); // these need a step back on a phone
 for (const v of Object.values(VIEW)) { v.sky = new T.Color(v.sky); v.far = new T.Color(v.far); v.low = new T.Color(v.low); }
@@ -117,7 +117,7 @@ function start() {
   const moon = new T.DirectionalLight("#fff0da", 1.25); moon.position.set(-7, 9, 9); scene.add(moon);
   const rim = new T.DirectionalLight("#ff9d55", 0.9); rim.position.set(9, 3, -7); scene.add(rim);
   // by day the house rests on its shadow
-  const sh = document.createElement("canvas"); sh.width = sh.height = 128; { const g = sh.getContext("2d"), q = g.createRadialGradient(64, 64, 6, 64, 64, 64); q.addColorStop(0, "rgba(70,24,8,.75)"); q.addColorStop(0.45, "rgba(90,34,12,.42)"); q.addColorStop(1, "rgba(110,45,18,0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }
+  const sh = document.createElement("canvas"); sh.width = sh.height = 128; { const g = sh.getContext("2d"), q = g.createRadialGradient(64, 64, 6, 64, 64, 64); q.addColorStop(0, "rgba(20,40,32,.6)"); q.addColorStop(0.45, "rgba(24,46,38,.32)"); q.addColorStop(1, "rgba(30,54,44,0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }
   const shade = new T.Mesh(new T.PlaneGeometry(19, 17), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sh), transparent: true, depthWrite: false })); shade.rotation.x = -Math.PI / 2; shade.position.set(0.5, -4.04, 0.6); stones.add(shade);
   const cool = new T.Color("#a9dfe6"), warm = new T.Color("#fff0da");
   const lamp = new T.PointLight("#ffd884", 40, 0, 1.7); stones.add(lamp);
