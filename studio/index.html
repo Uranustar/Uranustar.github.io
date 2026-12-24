@@ -18,8 +18,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;700&display=swap">
 <style>
 /* The page starts at night in deep petrol, with one lit door, and ends in the morning. The house is bottle green, the roof is clay. One 3D scene; the words float over it. Until the scene is ready every act is a night act, so the words can be read without it. */
-:root,:root[data-theme]{color-scheme:light;--ink:#0b2f26;--text:#0b2f26;--soft:#173f34;--halo:255 236 212;--stone:#fff1de;--lamp:#ffc774;--clay:#b0430f}
-.act{--text:#fff1de;--soft:#f3dfc8;--halo:5 24 32}.three .act:not(.night){--text:#0b2f26;--soft:#173f34;--halo:255 238 216}
+:root,:root[data-theme]{color-scheme:light;--ink:#0b2f26;--text:#0b2f26;--soft:#173f34;--halo:246 242 230;--stone:#fff1de;--lamp:#ffc774;--clay:#b0430f}
+.act{--text:#fff1de;--soft:#f3dfc8;--halo:5 24 32}.three .act:not(.night){--text:#0b2f26;--soft:#173f34;--halo:246 242 230}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{overflow-x:clip}
 body{margin:0;background:radial-gradient(90% 80% at 30% 60%,#14535f,#05202a 80%) fixed;color:var(--text);font:400 18px/1.75 "IBM Plex Sans Hebrew",Arial,sans-serif;overflow-x:clip}
@@ -40,7 +40,7 @@ main,header,footer{position:relative;z-index:1}
 <style>
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,18px);pointer-events:none}.top>*{pointer-events:auto}
 .top{--text:#fff1de}.three:not(.dark) .top{--text:#0b2f26}.logo,.top .btn{transition:color .6s,background .4s}.logo{display:block;color:var(--text);text-decoration:none;padding:6px 0}.logo svg{display:block;height:34px;width:auto;overflow:visible}.logo path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.logo .win{fill:var(--lamp);stroke:none;filter:drop-shadow(0 0 5px var(--lamp))}.three:not(.dark) .logo .win{fill:#e2621f;filter:none}
-.top .btn{background:rgb(4 26 34/.45)}.three:not(.dark) .top .btn{background:rgb(255 240 220/.6)}.top .btn{min-height:46px;font-size:16px;padding:6px 24px}
+.top .btn{background:rgb(4 26 34/.45)}.three:not(.dark) .top .btn{background:rgb(248 244 232/.6)}.top .btn{min-height:46px;font-size:16px;padding:6px 24px}
 #rail{position:fixed;z-index:4;inset-inline-end:max(1.6vw,8px);top:50%;transform:translateY(-50%);width:2px;height:26vh;background:rgb(190 120 70/.22);border-radius:9px}#rail i{position:absolute;inset:0 0 auto;height:100%;transform-origin:0 0;transform:scaleY(0);background:#d5571b;border-radius:9px}
 @media(max-width:700px){#rail{display:none}}
 </style>
@@ -168,6 +168,6 @@ $('gift').addEventListener('click',e=>copy(e.target,location.origin+location.pat
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('michalweb216@gmail.com');e.target.textContent='הועתק'}catch{e.target.textContent='אפשר לסמן ולהעתיק'}setTimeout(()=>e.target.textContent='להעתיק את הכתובת',2500)});
 }
 </script>
-<script type="module" src="main.js?v=8"></script>
+<script type="module" src="main.js?v=9"></script>
 </body>
 </html>
