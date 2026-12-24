@@ -13,7 +13,7 @@ export function house() {
     const half = y < H ? W : W - (y - H) - 1;
     for (let x = -half; x <= half; x++) for (const z of [-D, D]) {
       const round = y >= H + 1 && Math.hypot(x, y - H - 3) < 1.9;
-      if (z === D && door(x, y)) { if (Math.abs(x) < 2 && y < 6) put(x, y, z - 1.2, 2, 0.94); continue; }
+      if (z === D && door(x, y)) { put(x, y, z * 0.93, 2, 0.94); continue; }
       if (hole(x, y) || round) { put(x, y, z * 0.93, 2, 0.94); continue; }
       put(x, y, z);
     }
@@ -40,7 +40,7 @@ export function boom(h, wide) {
   return h.map(([x, y, z, s, f, heart]) => {
     if (heart) { // a heart: a flat curve given some depth
       const i = n++, t = i * 2.39996, r = Math.sqrt((i + 0.5) / inner), k = 0.092 * (wide ? 1 : 0.85);
-      return [16 * Math.sin(t) ** 3 * r * k, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r * k + 0.15, (rnd() - 0.5) * 1.5 * (1 - r * 0.8), 0.15, rnd() < 0.7 ? 2 : 1];
+      return [16 * Math.sin(t) ** 3 * r * k, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r * k + 0.15, (rnd() - 0.5) * 1.5 * (1 - r * 0.8), 0.15, rnd() < 0.8 ? 2 : 4];
     }
     const l = Math.hypot(x, y, z) || 1, a = Math.atan2(y, x) + (rnd() - 0.5) * 0.9, r = 4.6 + rnd() * 9;
     let px = Math.cos(a) * r, py = Math.sin(a) * r * 0.8;
